@@ -53,13 +53,29 @@
                     <field name="employee_ids">
                         <tree editable="bottom">
                             <field name="sequence" widget="handle" />
-                            <field name="employee_id" />
+                            <field
+                                    name="employee_id"
+                                    attrs="{'required': [('ignore_code', '=', False)]}"
+                                />
                             <field name="employee_code" />
+                            <field name="ignore_code" />
+                            <field
+                                    name="ignore_reason"
+                                    attrs="{'required': [('ignore_code', '=', True)]}"
+                                />
                         </tree>
                         <form>
                             <group>
-                                <field name="employee_id" />
+                                <field
+                                        name="employee_id"
+                                        attrs="{'required': [('ignore_code', '=', False)]}"
+                                    />
                                 <field name="employee_code" />
+                                <field name="ignore_code" />
+                                <field
+                                        name="ignore_reason"
+                                        attrs="{'required': [('ignore_code', '=', True)]}"
+                                    />
                             </group>
                         </form>
                     </field>

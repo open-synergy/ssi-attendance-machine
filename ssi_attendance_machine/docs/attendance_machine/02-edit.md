@@ -31,9 +31,15 @@
    it. **Code** is left unchanged.
 7. On the **Employees** tab, add, edit, or remove rows as needed:
 
-   - **Employee** _(required)_: Select the employee record.
+   - **Employee** _(required unless **Ignore** is checked)_: Select the employee record.
    - **Employee Code**: Enter the identifier used for this employee inside the
      attendance machine's exported file.
+   - **Ignore**: Check this for an employee code that has no Odoo employee (for example
+     outsourced staff who only use the machine). Import rows with this code on this
+     machine are marked **Ignored** instead of **Error**. The same code on another
+     machine is not affected.
+   - **Ignore Reason** _(required when **Ignore** is checked)_: Explain why the code is
+     ignored. The reason is copied to the ignored import rows.
    - **Sequence**: Reorder rows by dragging the handle if needed.
 
    > Keep this tab in sync with the machine's actual employee roster: attendance file

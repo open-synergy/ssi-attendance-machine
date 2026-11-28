@@ -122,7 +122,8 @@ class AttendanceMachineImportData(models.Model):
         self.ensure_one()
         machine = self.import_id.machine_id
         emp_line = machine.employee_ids.filtered(
-            lambda e: (e.employee_code or "").strip() == (employee_code or "").strip()
+            lambda e: not e.ignore_code
+            and (e.employee_code or "").strip() == (employee_code or "").strip()
         )
         if emp_line:
             return emp_line[0].employee_id
@@ -451,6 +452,36 @@ Solution: Create or open a timesheet for this employee covering the date,
         )
         return True
 
+    def _check_ignored_code(self, row, mapping):
+        """Resolve the line as ignored when its code is flagged on the machine.
+
+        When the stripped employee code matches a machine employee row
+        flagged ``ignore_code``, the line is written directly to
+        ``state='ignored'`` with an auto-filled ``ignore_reason`` and
+        no attendance is touched.
+
+        :param row: parsed row data of this line
+        :param mapping: CSV mapping of the line's machine
+        :return: ``True`` when the line was ignored, ``False`` otherwise
+        """
+        self.ensure_one()
+        code = str(row.get(mapping.employee_column or "", "")).strip()
+        if not code:
+            return False
+        ignored = self.import_id.machine_id.employee_ids.filtered(
+            lambda e: e.ignore_code and (e.employee_code or "").strip() == code
+        )
+        if not ignored:
+            return False
+        self.write(
+            {
+                "state": "ignored",
+                "ignore_reason": _("Employee code '%s' is ignored on this machine: %s")
+                % (code, ignored[0].ignore_reason),
+            }
+        )
+        return True
+
     def _run_process_attendance(  # noqa: C901
         self,
     ):  # pylint: disable=R0914,R0912,R0915,W8120
@@ -462,7 +493,8 @@ Solution: Create or open a timesheet for this employee covering the date,
         so a retry never creates a duplicate.
 
         :return: ``True`` when the line already resolved itself
-            (currently: excluded rows written to ``state='ignored'``),
+            (currently: excluded rows and ignored employee codes, written to
+            ``state='ignored'``),
             meaning the caller must not overwrite it with
             ``state='done'``; a falsy value for the normal
             create/update-attendance path
@@ -499,6 +531,8 @@ Solution: Reload the import data from the source file, then retry the queue job"
         if self._check_exclude(row, mapping):
             return True
 
+        if self._check_ignored_code(row, mapping):
+            return True
         employee_code = str(row.get(mapping.employee_column or "", "")).strip()
         employee = self._find_employee(employee_code)
         if not employee:
