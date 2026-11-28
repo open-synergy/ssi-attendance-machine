@@ -127,3 +127,82 @@ scenarios:
           id:
             type: "value"
             operator: "is_truthy"
+
+  - name: "Attendance Machine Employee - Ignore code rules"
+    steps:
+      - step: "Create attendance machine"
+        action: "create"
+        model: "attendance_machine"
+        save_as: "machine"
+        values:
+          name: "Ignore Code Rules Machine"
+          code: "IC68M1"
+
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Ignore Code Rules Employee"
+
+      - step: "Create ignored code row without employee"
+        action: "create"
+        model: "attendance_machine.employee"
+        save_as: "ignored_row"
+        values:
+          machine_id: "EVAL: registry['machine'].id"
+          employee_code: "IC68OUT1"
+          ignore_code: true
+          ignore_reason: "Outsourced staff, attendance only"
+
+      - step: "Assert ignored code row saved without employee"
+        action: "assert"
+        target: "ignored_row"
+        asserts:
+          ignore_code:
+            type: "value"
+            expected: true
+          employee_id:
+            type: "value"
+            operator: "is_falsy"
+          ignore_reason:
+            type: "value"
+            expected: "Outsourced staff, attendance only"
+
+      - step: "Reject row without employee and without ignore flag"
+        action: "create"
+        model: "attendance_machine.employee"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Employee is empty"
+        values:
+          machine_id: "EVAL: registry['machine'].id"
+          employee_code: "IC68OUT2"
+
+      - step: "Reject ignored row without reason"
+        action: "create"
+        model: "attendance_machine.employee"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "ignore reason is empty"
+        values:
+          machine_id: "EVAL: registry['machine'].id"
+          employee_code: "IC68OUT3"
+          ignore_code: true
+
+      - step: "Create regular row with employee and no ignore flag"
+        action: "create"
+        model: "attendance_machine.employee"
+        save_as: "regular_row"
+        values:
+          machine_id: "EVAL: registry['machine'].id"
+          employee_id: "EVAL: registry['employee'].id"
+          employee_code: "IC68EMP1"
+
+      - step: "Assert regular row is not ignored by default"
+        action: "assert"
+        target: "regular_row"
+        asserts:
+          ignore_code:
+            type: "value"
+            expected: false

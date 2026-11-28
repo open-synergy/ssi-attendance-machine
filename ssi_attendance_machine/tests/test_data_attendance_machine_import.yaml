@@ -3479,3 +3479,205 @@ scenarios:
           state:
             type: "value"
             expected: "draft"
+
+  - name:
+      "Attendance Machine Import - Ignored employee code per machine, same code
+      processed on another machine"
+    steps:
+      - step: "Create machine model"
+        action: "create"
+        model: "attendance_machine_model"
+        save_as: "machine_model"
+        values:
+          name: "Ignore Code Test Model"
+          code: "IC68M1"
+
+      - step: "Create CSV mapping"
+        action: "create"
+        model: "attendance_machine_csv_mapping"
+        save_as: "csv_mapping"
+        values:
+          name: "Ignore Code Test CSV Mapping"
+          code: "IC68C1"
+          file_encoding: "utf-8"
+          delimiter: "comma"
+          row_mode: "single"
+          datetime_mode: "combined"
+          employee_column: "employee_id"
+          check_in_column: "check_in"
+          check_out_column: "check_out"
+          datetime_format: "%Y-%m-%d %H:%M:%S"
+
+      - step: "Create machine A, where the code is ignored"
+        action: "create"
+        model: "attendance_machine"
+        save_as: "machine_a"
+        values:
+          name: "Ignore Code Test Machine A"
+          code: "IC68A1"
+          attendance_model_id: "EVAL: registry['machine_model'].id"
+          csv_mapping_id: "EVAL: registry['csv_mapping'].id"
+
+      - step: "Create machine B, where the same code belongs to an employee"
+        action: "create"
+        model: "attendance_machine"
+        save_as: "machine_b"
+        values:
+          name: "Ignore Code Test Machine B"
+          code: "IC68B1"
+          attendance_model_id: "EVAL: registry['machine_model'].id"
+          csv_mapping_id: "EVAL: registry['csv_mapping'].id"
+
+      - step: "Flag the code as ignored on machine A"
+        action: "create"
+        model: "attendance_machine.employee"
+        save_as: "ignored_row"
+        values:
+          machine_id: "EVAL: registry['machine_a'].id"
+          employee_code: "IC68CODE1"
+          ignore_code: true
+          ignore_reason: "Outsourced staff, attendance only"
+
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Ignore Code Test Employee"
+
+      - step: "Register the same code to the employee on machine B"
+        action: "create"
+        model: "attendance_machine.employee"
+        save_as: "machine_employee"
+        values:
+          machine_id: "EVAL: registry['machine_b'].id"
+          employee_id: "EVAL: registry['employee'].id"
+          employee_code: "IC68CODE1"
+
+      - step: "Get working schedule"
+        action: "search"
+        model: "resource.calendar"
+        domain: []
+        save_as: "working_schedule"
+        limit: 1
+        order: "id asc"
+
+      - step: "Create timesheet (draft)"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet"
+        as_user: "base.user_admin"
+        values:
+          employee_id: "EVAL: registry['employee'].id"
+          date_start: 2026-02-01
+          date_end: 2026-02-28
+          working_schedule_id: "EVAL: registry['working_schedule'].id"
+
+      - step: "Open timesheet"
+        action: "call"
+        target: "timesheet"
+        method: "action_open"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create import on machine A"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "import_a"
+        values:
+          date: "2026-02-10"
+          machine_id: "EVAL: registry['machine_a'].id"
+
+      - step: "Create import on machine B"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "import_b"
+        values:
+          date: "2026-02-10"
+          machine_id: "EVAL: registry['machine_b'].id"
+
+      - step: "Create data line with the ignored code on machine A"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_a"
+        values:
+          import_id: "EVAL: registry['import_a'].id"
+          sequence: 1
+          data:
+            '{"employee_id": "IC68CODE1", "check_in": "2026-02-10 08:00:00",
+            "check_out": "2026-02-10 17:00:00"}'
+
+      - step: "Create data line with the same code on machine B"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_b"
+        values:
+          import_id: "EVAL: registry['import_b'].id"
+          sequence: 1
+          data:
+            '{"employee_id": "IC68CODE1", "check_in": "2026-02-10 08:00:00",
+            "check_out": "2026-02-10 17:00:00"}'
+
+      - step: "Process machine A line directly"
+        action: "call"
+        target: "line_a"
+        method: "_process_attendance"
+
+      - step: "Assert machine A line is ignored with a reason, no attendance"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "ignored"
+          ignore_reason:
+            type: "value"
+            operator: "contains"
+            expected: "IC68CODE1"
+          error_message:
+            type: "value"
+            operator: "is_falsy"
+          attendance_id:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "Process machine B line directly"
+        action: "call"
+        target: "line_b"
+        method: "_process_attendance"
+
+      - step: "Assert machine B line is done with the employee's attendance"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          attendance_id:
+            type: "value"
+            operator: "is_truthy"
+          employee_id:
+            type: "m2o"
+            expected: "REC: employee"
+
+      - step: "Force import A into Queue To Done state"
+        action: "write"
+        target: "import_a"
+        values:
+          state: "queue_done"
+
+      - step: "Try to auto-complete import A"
+        action: "call"
+        target: "import_a"
+        method: "_try_action_done"
+
+      - step: "Assert import A is done although its only line was ignored"
+        action: "assert"
+        target: "import_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
