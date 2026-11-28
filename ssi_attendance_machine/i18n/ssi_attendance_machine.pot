@@ -155,6 +155,28 @@ msgid ""
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance machine employee\n"
+"Database ID: %s\n"
+"Problem: Employee is empty and the employee code is not ignored\n"
+"Solution: Select an employee, or check Ignore and fill in the ignore reason"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance machine employee\n"
+"Database ID: %s\n"
+"Problem: Ignore is checked but the ignore reason is empty\n"
+"Solution: Fill in the ignore reason, or uncheck Ignore"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
 #, python-format
 msgid ""
@@ -533,6 +555,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_code
+msgid ""
+"Check to ignore this employee code on this machine. Import rows with this "
+"code are marked as ignored instead of failing."
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_column
 msgid "Check-in Column"
 msgstr ""
@@ -876,6 +905,12 @@ msgid "Employee Column"
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid "Employee code '%s' is ignored on this machine: %s"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__employee_id
 msgid "Employee derived from the linked attendance record's timesheet."
 msgstr ""
@@ -988,6 +1023,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
 msgid "Group By"
 msgstr ""
@@ -1042,6 +1084,7 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__ignore_code
 #: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
 msgid "Ignore"
 msgstr ""
@@ -1058,6 +1101,7 @@ msgid "Ignore Data Line"
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__ignore_reason
 msgid "Ignore Reason"
 msgstr ""
@@ -1351,6 +1395,16 @@ msgstr ""
 #: code:addons/ssi_attendance_machine/models/attendance_machine_csv_mapping.py:0
 #, python-format
 msgid "Offsets cannot be negative."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
 msgstr ""
 
 #. module: ssi_attendance_machine
@@ -1676,7 +1730,9 @@ msgstr ""
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__employee_id
-msgid "The employee record in Odoo."
+msgid ""
+"The employee record in Odoo. Required unless the employee code is flagged as"
+" ignored."
 msgstr ""
 
 #. module: ssi_attendance_machine
@@ -1908,6 +1964,21 @@ msgid ""
 "tagged with a system reason so it can be found and corrected later. When "
 "unchecked (default), such a row still raises an error, matching the previous"
 " behavior. Used when Row Mode = Separate Rows."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
+msgid "Why this employee code is ignored. Required when Ignore is checked."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
 
 #. module: ssi_attendance_machine
