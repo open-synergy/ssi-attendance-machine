@@ -1,0 +1,2174 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_attendance_machine
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/wizards/attendance_machine_import_data_edit.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Editing attendance import data line raw data\n"
+"Document: %s (sequence %s)\n"
+"Problem: Data is not a valid JSON object\n"
+"Solution: Correct the data so that it is a valid JSON object, then confirm again"
+msgstr ""
+"\n"
+"Konteks: Menyunting data mentah baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Data bukan objek JSON yang valid\n"
+"Solusi: Perbaiki data agar menjadi objek JSON yang valid, lalu konfirmasi kembali"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/wizards/attendance_machine_import_data_edit.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Editing attendance import data line raw data\n"
+"Document: %s (sequence %s)\n"
+"Problem: This line is in state '%s' and cannot have its raw data edited\n"
+"Solution: Only lines in Draft or Error state can be edited"
+msgstr ""
+"\n"
+"Konteks: Menyunting data mentah baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Baris ini berstatus '%s' sehingga data mentahnya tidak dapat disunting\n"
+"Solusi: Hanya baris berstatus Draf atau Kesalahan yang dapat disunting"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Ignoring attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Ignore reason is empty\n"
+"Solution: Fill in the ignore reason before ignoring this line"
+msgstr ""
+"\n"
+"Konteks: Mengabaikan baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Alasan pengabaian kosong\n"
+"Solusi: Isi alasan pengabaian sebelum mengabaikan baris ini"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Ignoring attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: This line is in state '%s' and cannot be ignored\n"
+"Solution: Only lines in Draft or Error state can be ignored"
+msgstr ""
+"\n"
+"Konteks: Mengabaikan baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Baris ini berstatus '%s' sehingga tidak dapat diabaikan\n"
+"Solusi: Hanya baris berstatus Draf atau Kesalahan yang dapat diabaikan"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Could not parse check-in datetime from the data\n"
+"Solution: Verify the datetime format in the CSV mapping matches the actual data,\n"
+"          correct the data in this line, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Tanggal dan waktu masuk tidak dapat dibaca dari data\n"
+"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan data sebenarnya,\n"
+"          perbaiki data pada baris ini, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Could not parse datetime from the data\n"
+"Solution: Verify the datetime format in the CSV mapping matches the actual data,\n"
+"          correct the data in this line, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Tanggal dan waktu tidak dapat dibaca dari data\n"
+"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan data sebenarnya,\n"
+"          perbaiki data pada baris ini, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Employee code '%s' is not registered in the machine's employee list\n"
+"Solution: Register the employee code in the attendance machine configuration,\n"
+"          correct the data in this line, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Kode karyawan '%s' tidak terdaftar dalam daftar karyawan mesin\n"
+"Solusi: Daftarkan kode karyawan pada konfigurasi mesin absensi,\n"
+"          perbaiki data pada baris ini, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: No CSV mapping is configured on the attendance machine\n"
+"Solution: Configure a CSV mapping on the attendance machine, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Tidak ada pemetaan CSV yang dikonfigurasi pada mesin absensi\n"
+"Solusi: Konfigurasikan pemetaan CSV pada mesin absensi, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: No open check-in attendance found for employee '%s' on date %s to\n"
+"         match this sign-out row\n"
+"Solution: Verify the check-in row was imported successfully for this\n"
+"          employee and date, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Tidak ditemukan absensi masuk yang masih terbuka untuk karyawan '%s' pada tanggal %s\n"
+"         yang dapat dicocokkan dengan baris keluar ini\n"
+"Solusi: Pastikan baris masuk berhasil diimpor untuk\n"
+"          karyawan dan tanggal ini, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: No open timesheet found for employee '%s' on date %s\n"
+"Solution: Create or open a timesheet for this employee covering the date,\n"
+"          then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Tidak ditemukan lembar waktu yang masih terbuka untuk karyawan '%s' pada tanggal %s\n"
+"Solusi: Buat atau buka lembar waktu untuk karyawan ini yang mencakup tanggal tersebut,\n"
+"          lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Row Type Column '%s' is not present in the row data\n"
+"Solution: Verify the Row Type Column configured in the CSV mapping matches\n"
+"          an actual column name in the source file, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Kolom Jenis Baris '%s' tidak ada dalam data baris\n"
+"Solusi: Pastikan Kolom Jenis Baris yang dikonfigurasi pada pemetaan CSV sesuai dengan\n"
+"          nama kolom sebenarnya di berkas sumber, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Processing attendance import data line\n"
+"Document: %s (sequence %s)\n"
+"Problem: Row data is empty or not valid JSON\n"
+"Solution: Reload the import data from the source file, then retry the queue job"
+msgstr ""
+"\n"
+"Konteks: Memproses baris data impor absensi\n"
+"Dokumen: %s (urutan %s)\n"
+"Masalah: Data baris kosong atau bukan JSON yang valid\n"
+"Solusi: Muat ulang data impor dari berkas sumber, lalu ulangi pekerjaan antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance machine employee\n"
+"Database ID: %s\n"
+"Problem: Employee is empty and the employee code is not ignored\n"
+"Solution: Select an employee, or check Ignore and fill in the ignore reason"
+msgstr ""
+"\n"
+"Konteks: Menyimpan karyawan mesin absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Karyawan kosong dan kode karyawan tidak diabaikan\n"
+"Solusi: Pilih karyawan, atau centang Abaikan dan isi alasan pengabaian"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance machine employee\n"
+"Database ID: %s\n"
+"Problem: Ignore is checked but the ignore reason is empty\n"
+"Solution: Fill in the ignore reason, or uncheck Ignore"
+msgstr ""
+"\n"
+"Konteks: Menyimpan karyawan mesin absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Abaikan dicentang tetapi alasan pengabaian kosong\n"
+"Solusi: Isi alasan pengabaian, atau hapus centang Abaikan"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Uploading attendance file\n"
+"Document: %s\n"
+"Problem: This file has already been imported (see document: %s)\n"
+"Solution: Check the existing import or use a different file"
+msgstr ""
+"\n"
+"Konteks: Mengunggah berkas absensi\n"
+"Dokumen: %s\n"
+"Masalah: Berkas ini sudah pernah diimpor (lihat dokumen: %s)\n"
+"Solusi: Periksa impor yang sudah ada atau gunakan berkas lain"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__attendance_count
+msgid "# Attendances"
+msgstr "Jumlah Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__num_of_data
+msgid "# Data"
+msgstr "Jumlah Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__num_of_done
+msgid "# Done"
+msgstr "Jumlah Selesai"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__num_of_error
+msgid "# Error"
+msgstr "Jumlah Kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__num_of_ignored
+msgid "# Ignored"
+msgstr "Jumlah Diabaikan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__import_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__import_id
+msgid "# Import"
+msgstr "Jumlah Impor"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__machine_id
+msgid "# Machine"
+msgstr "Jumlah Mesin"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sheet_index
+msgid ""
+"0-based index of the worksheet to read when File Format = Excel. Ignored for CSV / Delimited Text files."
+msgstr ""
+"Indeks lembar kerja yang dibaca (dimulai dari 0) bila Format Berkas = Excel. Diabaikan untuk berkas CSV / Teks Berpembatas."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_needaction
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_needaction
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_needaction
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_attendance_machine
+#: model:base.automation,name:ssi_attendance_machine.attendance_machine_import_cancel
+#: model:ir.actions.server,name:ssi_attendance_machine.attendance_machine_import_action_recompute_queue_cancel_result
+msgid "Action Recompute Queue Cancel Result"
+msgstr "Hasil Antrean Hitung Ulang Tindakan Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:base.automation,name:ssi_attendance_machine.attendance_machine_import_done
+#: model:ir.actions.server,name:ssi_attendance_machine.attendance_machine_import_action_recompute_queue_done_result
+msgid "Action Recompute Queue Done Result"
+msgstr "Hasil Antrean Hitung Ulang Tindakan Penyelesaian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__active
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__active
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_state
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_state
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_state
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_attendance_machine
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__allow_sign_out_only
+msgid "Allow Sign-Out-Only Attendance"
+msgstr "Izinkan Absensi Hanya Keluar"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__attendance_id
+msgid "Attendance"
+msgstr "Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__attendance_file
+msgid "Attendance File"
+msgstr "Berkas Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine
+#: model:ir.ui.menu,name:ssi_attendance_machine.menu_attendance_machine_configuration
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_group
+msgid "Attendance Machine"
+msgstr "Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_employee
+msgid "Attendance Machine - Employee"
+msgstr "Mesin Absensi - Karyawan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_csv_mapping
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_csv_mapping_group
+msgid "Attendance Machine CSV Mapping"
+msgstr "Pemetaan CSV Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_import
+#: model:ir.module.category,name:ssi_attendance_machine.attendance_machine_import_data_ownership_module_category
+#: model:ir.module.category,name:ssi_attendance_machine.attendance_machine_import_workflow_module_category
+msgid "Attendance Machine Import"
+msgstr "Impor Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_import_ignore
+msgid "Attendance Machine Import - Bulk Ignore Errors"
+msgstr "Impor Mesin Absensi - Abaikan Kesalahan Massal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_import_data
+msgid "Attendance Machine Import - Data"
+msgstr "Impor Mesin Absensi - Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_import_data_edit
+msgid "Attendance Machine Import Data - Edit Raw Data"
+msgstr "Data Impor Mesin Absensi - Sunting Data Mentah"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_import_data_ignore
+msgid "Attendance Machine Import Data - Ignore"
+msgstr "Data Impor Mesin Absensi - Abaikan"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.server,name:ssi_attendance_machine.ir_cron_attendance_machine_import_try_action_done_ir_actions_server
+#: model:ir.cron,cron_name:ssi_attendance_machine.ir_cron_attendance_machine_import_try_action_done
+#: model:ir.cron,name:ssi_attendance_machine.ir_cron_attendance_machine_import_try_action_done
+msgid "Attendance Machine Import: Try Action Done"
+msgstr "Impor Mesin Absensi: Coba Tindakan Selesai"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_import_action
+#: model:ir.ui.menu,name:ssi_attendance_machine.attendance_machine_import_menu
+msgid "Attendance Machine Imports"
+msgstr "Impor Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model,name:ssi_attendance_machine.model_attendance_machine_model
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_model_group
+msgid "Attendance Machine Model"
+msgstr "Model Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_model_action
+#: model:ir.ui.menu,name:ssi_attendance_machine.attendance_machine_model_menu
+msgid "Attendance Machine Models"
+msgstr "Model Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_action
+#: model:ir.ui.menu,name:ssi_attendance_machine.attendance_machine_menu
+msgid "Attendance Machines"
+msgstr "Mesin Absensi"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Attendances"
+msgstr "Absensi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_format__csv
+msgid "CSV / Delimited Text"
+msgstr "CSV / Teks Berpembatas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__csv_mapping_id
+msgid "CSV Mapping"
+msgstr "Pemetaan CSV"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_csv_mapping_action
+#: model:ir.ui.menu,name:ssi_attendance_machine.attendance_machine_csv_mapping_menu
+msgid "CSV Mappings"
+msgstr "Pemetaan CSV"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__queue_cancel_ok
+msgid "Can Start Cancel Queue"
+msgstr "Dapat Memulai Antrean Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__queue_done_ok
+msgid "Can Start Finished Queue"
+msgstr "Dapat Memulai Antrean Penyelesaian"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_data_edit_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_data_ignore_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_ignore_view_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__file_encoding
+msgid "Character encoding of the attendance CSV file."
+msgstr "Pengodean karakter berkas CSV absensi."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__quotechar
+msgid "Character used to quote fields containing special characters."
+msgstr ""
+"Karakter yang digunakan untuk mengapit bidang yang berisi karakter khusus."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__no_header
+msgid ""
+"Check if the file does not contain a header row. When checked, use column index (0-based) instead of column name."
+msgstr ""
+"Centang bila berkas tidak memiliki baris judul. Bila dicentang, gunakan indeks kolom (dimulai dari 0) sebagai pengganti nama kolom."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_code
+msgid ""
+"Check to ignore this employee code on this machine. Import rows with this code are marked as ignored instead of failing."
+msgstr ""
+"Centang untuk mengabaikan kode karyawan ini pada mesin ini. Baris impor dengan kode ini ditandai diabaikan, bukan gagal."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_column
+msgid "Check-in Column"
+msgstr "Kolom Masuk"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_date_column
+msgid "Check-in Date Column"
+msgstr "Kolom Tanggal Masuk"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_time_column
+msgid "Check-in Time Column"
+msgstr "Kolom Waktu Masuk"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_column
+msgid "Check-out Column"
+msgstr "Kolom Keluar"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_date_column
+msgid "Check-out Date Column"
+msgstr "Kolom Tanggal Keluar"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_time_column
+msgid "Check-out Time Column"
+msgstr "Kolom Waktu Keluar"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__code
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__code
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "Column Mapping"
+msgstr "Pemetaan Kolom"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__offset_column
+msgid "Column Offset"
+msgstr "Offset Kolom"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__employee_column
+msgid ""
+"Column name (or 0-based index if no header) containing the employee code. This code will be matched against the machine's employee list."
+msgstr ""
+"Nama kolom (atau indeks dimulai dari 0 bila tanpa baris judul) yang berisi kode karyawan. Kode ini dicocokkan dengan daftar karyawan mesin."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_date_column
+msgid ""
+"Column name/index for the check-in date. Used when Row Mode = Single Row and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk tanggal masuk. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_time_column
+msgid ""
+"Column name/index for the check-in time. Used when Row Mode = Single Row and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk waktu masuk. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_date_column
+msgid ""
+"Column name/index for the check-out date. Used when Row Mode = Single Row and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk tanggal keluar. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_time_column
+msgid ""
+"Column name/index for the check-out time. Used when Row Mode = Single Row and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk waktu keluar. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_column
+msgid ""
+"Column name/index for the combined check-in datetime. Used when Row Mode = Single Row and Datetime Mode = Combined."
+msgstr ""
+"Nama/indeks kolom untuk tanggal dan waktu masuk gabungan. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_column
+msgid ""
+"Column name/index for the combined check-out datetime. Used when Row Mode = Single Row and Datetime Mode = Combined."
+msgstr ""
+"Nama/indeks kolom untuk tanggal dan waktu keluar gabungan. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_column
+msgid ""
+"Column name/index for the combined datetime. Used when Row Mode = Separate Rows and Datetime Mode = Combined."
+msgstr ""
+"Nama/indeks kolom untuk tanggal dan waktu gabungan. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Gabungan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_column
+msgid ""
+"Column name/index for the date. Used when Row Mode = Separate Rows and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk tanggal. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_column
+msgid ""
+"Column name/index for the time. Used when Row Mode = Separate Rows and Datetime Mode = Separate."
+msgstr ""
+"Nama/indeks kolom untuk waktu. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__row_type_column
+msgid ""
+"Column name/index that indicates whether the row is a check-in or check-out record. Used when Row Mode = Separate Rows."
+msgstr ""
+"Nama/indeks kolom yang menunjukkan apakah baris merupakan catatan masuk atau keluar. Digunakan bila Mode Baris = Baris Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_column
+msgid ""
+"Column name/index used to decide whether a row must be discarded before processing (e.g. a machine exception/validity column). Leave empty together with Exclude Values to disable this feature."
+msgstr ""
+"Nama/indeks kolom yang digunakan untuk menentukan apakah suatu baris harus dibuang sebelum diproses (mis. kolom pengecualian/validitas dari mesin). Kosongkan bersama Nilai Pengecualian untuk menonaktifkan fitur ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__datetime_mode__combined
+msgid "Combined (date and time in one field)"
+msgstr "Gabungan (tanggal dan waktu dalam satu bidang)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_values
+msgid ""
+"Comma-separated list of values in the Exclude Column that mark a row as junk/duplicate to be discarded (e.g. 'Invalid,Mengulang'). Leave empty together with Exclude Column to disable this feature."
+msgstr ""
+"Daftar nilai pada Kolom Pengecualian yang dipisahkan koma, yang menandai baris sebagai sampah/duplikat untuk dibuang (mis. 'Invalid,Mengulang'). Kosongkan bersama Kolom Pengecualian untuk menonaktifkan fitur ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__company_id
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_attendance_machine
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Seluruh Perusahaan Turunan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan yang memiliki dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_view_form
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_data_edit_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_data_ignore_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_ignore_view_form
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__data
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__data
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Data"
+msgstr "Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__data_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__data_id
+msgid "Data Line"
+msgstr "Baris Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__date
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_column
+msgid "Date Column"
+msgstr "Kolom Tanggal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_format
+msgid "Date Format"
+msgstr "Format Tanggal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_column
+msgid "Datetime Column"
+msgstr "Kolom Tanggal dan Waktu"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_format
+msgid "Datetime Format"
+msgstr "Format Tanggal dan Waktu"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_mode
+msgid "Datetime Mode"
+msgstr "Mode Tanggal dan Waktu"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__row_mode
+msgid ""
+"Defines how check-in and check-out data are stored in the file.\n"
+"- Single Row: each row contains both check-in and check-out timestamps.\n"
+"- Separate Rows: check-in and check-out are recorded as separate rows."
+msgstr ""
+"Menentukan cara data masuk dan keluar disimpan dalam berkas.\n"
+"- Baris Tunggal: setiap baris berisi stempel waktu masuk dan keluar.\n"
+"- Baris Terpisah: masuk dan keluar dicatat pada baris terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_mode
+msgid ""
+"Defines how date and time data are stored.\n"
+"- Combined: a single field holds both date and time.\n"
+"- Separate: date and time are in different columns."
+msgstr ""
+"Menentukan cara data tanggal dan waktu disimpan.\n"
+"- Gabungan: satu bidang memuat tanggal sekaligus waktu.\n"
+"- Terpisah: tanggal dan waktu berada pada kolom berbeda."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__delimiter
+msgid "Delimiter"
+msgstr "Pembatas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__sequence
+msgid "Display sequence."
+msgstr "Urutan tampilan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__state__done
+msgid "Done"
+msgstr "Selesai"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__state__draft
+msgid "Draft"
+msgstr "Draf"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Edit Data"
+msgstr "Sunting Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_import_data_edit_action
+msgid "Edit Raw Data"
+msgstr "Sunting Data Mentah"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__employee_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__employee_id
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__employee_code
+msgid "Employee Code"
+msgstr "Kode Karyawan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__employee_column
+msgid "Employee Column"
+msgstr "Kolom Karyawan"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid "Employee code '%s' is ignored on this machine: %s"
+msgstr "Kode karyawan '%s' diabaikan pada mesin ini: %s"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__employee_id
+msgid "Employee derived from the linked attendance record's timesheet."
+msgstr ""
+"Karyawan yang diturunkan dari lembar waktu pada catatan absensi terkait."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__employee_ids
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_view_form
+msgid "Employees"
+msgstr "Karyawan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__file_encoding
+msgid "Encoding"
+msgstr "Pengodean"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__state__error
+msgid "Error"
+msgstr "Kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__error_message
+msgid "Error Message"
+msgstr "Pesan Kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_format__excel
+msgid "Excel (.xls / .xlsx)"
+msgstr "Excel (.xls / .xlsx)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_column
+msgid "Exclude Column"
+msgstr "Kolom Pengecualian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_values
+msgid "Exclude Values"
+msgstr "Nilai Pengecualian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__delimiter
+msgid "Field delimiter used in the CSV file."
+msgstr "Pembatas bidang yang digunakan dalam berkas CSV."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__file_format
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "File Format"
+msgstr "Format Berkas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__attendance_file_hash
+msgid "File Hash"
+msgstr "Hash Berkas"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__attendance_file_name
+msgid "File Name"
+msgstr "Nama Berkas"
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine_model,name:ssi_attendance_machine.attendance_machine_model_demo_fingertec_ta200
+msgid "FingerTec TA200 Plus"
+msgstr "FingerTec TA200 Plus"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__activity_type_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_type_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__activity_type_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "Format Strings"
+msgstr "String Format"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__file_format
+msgid ""
+"Format of the attendance file to be imported.\n"
+"- CSV / Delimited Text: parsed using Encoding, Delimiter and Text Qualifier below.\n"
+"- Excel: parsed by worksheet using Sheet Index below; Encoding, Delimiter and Text Qualifier are ignored."
+msgstr ""
+"Format berkas absensi yang akan diimpor.\n"
+"- CSV / Teks Berpembatas: dibaca menggunakan Pengodean, Pembatas, dan Pengualifikasi Teks di bawah.\n"
+"- Excel: dibaca per lembar kerja menggunakan Indeks Lembar di bawah; Pengodean, Pembatas, dan Pengualifikasi Teks diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__activity_exception_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_exception_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__activity_exception_icon
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_unread
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_unread
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_unread
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan memiliki kesalahan pengiriman."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__ignore_code
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Ignore"
+msgstr "Abaikan"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_import_ignore_action
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Ignore All Errors"
+msgstr "Abaikan Semua Kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.actions.act_window,name:ssi_attendance_machine.attendance_machine_import_data_ignore_action
+msgid "Ignore Data Line"
+msgstr "Abaikan Baris Data"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__ignore_reason
+msgid "Ignore Reason"
+msgstr "Alasan Pengabaian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__state__ignored
+msgid "Ignored"
+msgstr "Diabaikan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__data_ids
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Import Data"
+msgstr "Data Impor"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__date
+msgid "Import date."
+msgstr "Tanggal impor."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_is_follower
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_is_follower
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_is_follower
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_edit__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__employee_ids
+msgid "List of employees registered on this machine with their machine codes."
+msgstr "Daftar karyawan yang terdaftar pada mesin ini beserta kode mesinnya."
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Load Data"
+msgstr "Muat Data"
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine,name:ssi_attendance_machine.attendance_machine_demo_lobby_a
+msgid "Lobby A - Main Entrance"
+msgstr "Lobi A - Pintu Masuk Utama"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__machine_id
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
+msgid "Machine"
+msgstr "Mesin"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__attendance_model_id
+msgid "Machine Model"
+msgstr "Model Mesin"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengedit nomor dokumen"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__active
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__active
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__code
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__code
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_has_error
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_has_error
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_has_error
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__name
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_summary
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_summary
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_summary
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_type_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_type_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_type_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__no_header
+msgid "No Header Line"
+msgstr "Tanpa Baris Judul"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__note
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__note
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__note
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__offset_column
+msgid "Number of columns to skip from the left before starting to parse."
+msgstr "Jumlah kolom yang dilewati dari kiri sebelum mulai membaca."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__num_of_ignored
+msgid "Number of import data lines excluded from the import."
+msgstr "Jumlah baris data impor yang dikecualikan dari impor."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__num_of_done
+msgid ""
+"Number of import data lines successfully converted into attendance records."
+msgstr ""
+"Jumlah baris data impor yang berhasil dikonversi menjadi catatan absensi."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__num_of_error
+msgid ""
+"Number of import data lines that failed to be converted into attendance records."
+msgstr "Jumlah baris data impor yang gagal dikonversi menjadi catatan absensi."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_needaction_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_needaction_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_needaction_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_has_error_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_has_error_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_has_error_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__offset_row
+msgid "Number of rows to skip from the top before starting to parse."
+msgstr "Jumlah baris yang dilewati dari atas sebelum mulai membaca."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__attendance_count
+msgid ""
+"Number of unique attendance records created by this import. Data lines pointing to the same attendance record (e.g. a check-in and its matching check-out row in separate row mode) are counted only once."
+msgstr ""
+"Jumlah catatan absensi unik yang dibuat oleh impor ini. Baris data yang merujuk ke catatan absensi yang sama (mis. baris masuk dan baris keluar yang cocok pada mode baris terpisah) hanya dihitung sekali."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_unread_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_unread_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__message_unread_counter
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_csv_mapping.py:0
+#, python-format
+msgid "Offsets cannot be negative."
+msgstr "Offset tidak boleh bernilai negatif."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"  perusahaan, bukan mitra pengguna penanggung jawab."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__state
+msgid "Processing status of this data line."
+msgstr "Status pemrosesan baris data ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_format
+msgid ""
+"Python strptime format string for combined datetime fields. Example: '%Y-%m-%d %H:%M:%S' or '%d/%m/%Y %H:%M'."
+msgstr ""
+"String format strptime Python untuk bidang tanggal dan waktu gabungan. Contoh: '%Y-%m-%d %H:%M:%S' atau '%d/%m/%Y %H:%M'."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_format
+msgid ""
+"Python strptime format string for date-only fields. Example: '%Y-%m-%d' or '%d/%m/%Y'."
+msgstr ""
+"String format strptime Python untuk bidang khusus tanggal. Contoh: '%Y-%m-%d' atau '%d/%m/%Y'."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_format
+msgid ""
+"Python strptime format string for time-only fields. Example: '%H:%M:%S' or '%H:%M'."
+msgstr ""
+"String format strptime Python untuk bidang khusus waktu. Contoh: '%H:%M:%S' atau '%H:%M'."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__queue_job_id
+msgid "Queue Job"
+msgstr "Pekerjaan Antrean"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__queue_job_id
+msgid "Queue job that processes this data line."
+msgstr "Pekerjaan antrean yang memproses baris data ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__data
+msgid "Raw row data from the attendance file, stored as a JSON object."
+msgstr "Data baris mentah dari berkas absensi, disimpan sebagai objek JSON."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data_edit__data
+msgid ""
+"Raw row data to replace the current data line content with, as a JSON object."
+msgstr ""
+"Data baris mentah sebagai objek JSON untuk menggantikan isi baris data saat ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__reason
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_ignore__reason
+msgid "Reason applied to every error data line that gets ignored."
+msgstr ""
+"Alasan yang diterapkan pada setiap baris data berstatus kesalahan yang diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__error_message
+msgid ""
+"Reason why this data line failed to be converted into an attendance record."
+msgstr "Alasan baris data ini gagal dikonversi menjadi catatan absensi."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__ignore_reason
+msgid "Reason why this data line is excluded from the import."
+msgstr "Alasan baris data ini dikecualikan dari impor."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data_ignore__reason
+msgid "Reason why this data line is ignored."
+msgstr "Alasan baris data ini diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__activity_user_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_user_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__activity_user_id
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Retry"
+msgstr "Ulangi"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_form
+msgid "Retry All Errors"
+msgstr "Ulangi Semua Kesalahan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "Row Exclusion"
+msgstr "Pengecualian Baris"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__row_mode
+msgid "Row Mode"
+msgstr "Mode Baris"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__offset_row
+msgid "Row Offset"
+msgstr "Offset Baris"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__row_type_column
+msgid "Row Type Column"
+msgstr "Kolom Jenis Baris"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
+#, python-format
+msgid ""
+"Row excluded before processing: column '%s' has value '%s', which matches the Exclude Values configured on the CSV mapping."
+msgstr ""
+"Baris dikecualikan sebelum diproses: kolom '%s' bernilai '%s', yang cocok dengan Nilai Pengecualian yang dikonfigurasi pada pemetaan CSV."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__sequence
+msgid "Row sequence from the source file."
+msgstr "Urutan baris dari berkas sumber."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__attendance_file_hash
+msgid ""
+"SHA-256 hash of the uploaded attendance file. Used to detect duplicate imports."
+msgstr ""
+"Hash SHA-256 dari berkas absensi yang diunggah. Digunakan untuk mendeteksi impor ganda."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__datetime_mode__separate
+msgid "Separate (date and time in different fields)"
+msgstr "Terpisah (tanggal dan waktu dalam bidang berbeda)"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_search
+msgid "Separate Rows"
+msgstr "Baris Terpisah"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__row_mode__separate
+msgid "Separate Rows (check-in and check-out in different rows)"
+msgstr "Baris Terpisah (masuk dan keluar pada baris berbeda)"
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine_csv_mapping,name:ssi_attendance_machine.attendance_machine_csv_mapping_demo_separate_rows
+msgid "Separate Rows - Combined Datetime (CSV)"
+msgstr "Baris Terpisah - Tanggal dan Waktu Gabungan (CSV)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__sequence
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__sheet_index
+msgid "Sheet Index"
+msgstr "Indeks Lembar"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_csv_mapping.py:0
+#, python-format
+msgid "Sheet Index cannot be negative."
+msgstr "Indeks Lembar tidak boleh bernilai negatif."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_in_value
+msgid "Sign-in Value"
+msgstr "Nilai Masuk"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_out_value
+msgid "Sign-out Value"
+msgstr "Nilai Keluar"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_search
+msgid "Single Row"
+msgstr "Baris Tunggal"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__row_mode__single
+msgid "Single Row (check-in and check-out in the same row)"
+msgstr "Baris Tunggal (masuk dan keluar pada baris yang sama)"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "Single Row - Combined Datetime"
+msgstr "Baris Tunggal - Tanggal dan Waktu Gabungan"
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine_csv_mapping,name:ssi_attendance_machine.attendance_machine_csv_mapping_demo_single_row
+msgid "Single Row - Combined Datetime (CSV)"
+msgstr "Baris Tunggal - Tanggal dan Waktu Gabungan (CSV)"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_csv_mapping_view_form
+msgid "Single Row - Separate Date/Time"
+msgstr "Baris Tunggal - Tanggal/Waktu Terpisah"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__skip_empty_lines
+msgid "Skip Empty Lines"
+msgstr "Lewati Baris Kosong"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__skip_empty_lines
+msgid "Skip blank lines when parsing the file."
+msgstr "Lewati baris kosong saat membaca berkas."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__state
+msgid "Status"
+msgstr "Status"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__activity_state
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_state
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__activity_state
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah berlalu\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__quotechar
+msgid "Text Qualifier"
+msgstr "Pengualifikasi Teks"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__attendance_file
+msgid "The CSV attendance data file exported from the machine."
+msgstr "Berkas data absensi CSV yang diekspor dari mesin."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__csv_mapping_id
+msgid ""
+"The CSV mapping template that defines how attendance data files from this machine should be parsed."
+msgstr ""
+"Templat pemetaan CSV yang menentukan cara membaca berkas data absensi dari mesin ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__machine_id
+msgid "The attendance machine this employee is registered on."
+msgstr "Mesin absensi tempat karyawan ini terdaftar."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__machine_id
+msgid "The attendance machine this import belongs to."
+msgstr "Mesin absensi pemilik impor ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__attendance_model_id
+msgid "The brand/model of this attendance machine device."
+msgstr "Merek/model perangkat mesin absensi ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__employee_code
+msgid ""
+"The employee identifier as recorded in the attendance machine file. This code is used to match file rows to the employee record."
+msgstr ""
+"Pengenal karyawan sebagaimana tercatat dalam berkas mesin absensi. Kode ini digunakan untuk mencocokkan baris berkas dengan catatan karyawan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__employee_id
+msgid ""
+"The employee record in Odoo. Required unless the employee code is flagged as ignored."
+msgstr ""
+"Catatan karyawan di Odoo. Wajib diisi kecuali kode karyawan ditandai diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data_ignore__data_id
+msgid "The import data line that will be ignored."
+msgstr "Baris data impor yang akan diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data_edit__data_id
+msgid "The import data line whose raw data will be corrected."
+msgstr "Baris data impor yang data mentahnya akan diperbaiki."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__import_id
+msgid "The import document this line belongs to."
+msgstr "Dokumen impor pemilik baris ini."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_ignore__import_id
+msgid "The import document whose error data lines will be ignored."
+msgstr "Dokumen impor yang baris data berstatus kesalahannya akan diabaikan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__attendance_id
+msgid "The timesheet attendance record created from this data line."
+msgstr "Catatan absensi lembar waktu yang dibuat dari baris data ini."
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_column
+msgid "Time Column"
+msgstr "Kolom Waktu"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_format
+msgid "Time Format"
+msgstr "Format Waktu"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__cancel_queue_job_batch_id
+msgid "To Cancel Queue Job Batch"
+msgstr "Kelompok Pekerjaan Antrean Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__cancel_queue_job_batch_state
+msgid "To Cancel Queue Job Batch State"
+msgstr "Status Kelompok Pekerjaan Antrean Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__cancel_queue_job_ids
+msgid "To Cancel Queue Jobs"
+msgstr "Pekerjaan Antrean Pembatalan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__done_queue_job_batch_state
+msgid "To Done Queue Job Batch State"
+msgstr "Status Kelompok Pekerjaan Antrean Penyelesaian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__done_queue_job_batch_id
+msgid "To Done Queue Job Batche"
+msgstr "Kelompok Pekerjaan Antrean Penyelesaian"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__done_queue_job_ids
+msgid "To Done Queue Jobs"
+msgstr "Pekerjaan Antrean Penyelesaian"
+
+#. module: ssi_attendance_machine
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
+msgid "Today"
+msgstr "Hari Ini"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__num_of_data
+msgid "Total number of import data lines."
+msgstr "Jumlah total baris data impor."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draft'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__utf-16
+msgid "UTF-16"
+msgstr "UTF-16"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__utf-16-sig
+msgid "UTF-16 (with BOM)"
+msgstr "UTF-16 (dengan BOM)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__utf-8
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__utf-8-sig
+msgid "UTF-8 (with BOM)"
+msgstr "UTF-8 (dengan BOM)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_unread
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_unread
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_unread
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_attendance_machine
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pembuat dapat berbeda dengan penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab meninjau dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi, peninjau tidak sama dengan penyetuju"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_attendance_machine
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_in_value
+msgid ""
+"Value in the Row Type Column that identifies a check-in row. Used when Row Mode = Separate Rows."
+msgstr ""
+"Nilai pada Kolom Jenis Baris yang menandai baris masuk. Digunakan bila Mode Baris = Baris Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_out_value
+msgid ""
+"Value in the Row Type Column that identifies a check-out row. Used when Row Mode = Separate Rows."
+msgstr ""
+"Nilai pada Kolom Jenis Baris yang menandai baris keluar. Digunakan bila Mode Baris = Baris Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_viewer_group
+msgid "Viewer"
+msgstr "Peninjau"
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine,name:ssi_attendance_machine.attendance_machine_demo_warehouse
+msgid "Warehouse - Side Gate"
+msgstr "Gudang - Gerbang Samping"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__website_message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__website_message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__website_message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__website_message_ids
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__website_message_ids
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__website_message_ids
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_model__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__iso-8859-1
+msgid "Western (Latin-1 / ISO 8859-1)"
+msgstr "Barat (Latin-1 / ISO 8859-1)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__file_encoding__windows-1252
+msgid "Western (Windows-1252)"
+msgstr "Barat (Windows-1252)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__allow_sign_out_only
+msgid ""
+"When checked, a sign-out row that finds no open check-in attendance to close creates a placeholder attendance instead of raising an error: check-in and check-out are both set to the sign-out scan time, and the placeholder is tagged with a system reason so it can be found and corrected later. When unchecked (default), such a row still raises an error, matching the previous behavior. Used when Row Mode = Separate Rows."
+msgstr ""
+"Bila dicentang, baris keluar yang tidak menemukan absensi masuk terbuka untuk ditutup akan membuat absensi pengganti, bukan menimbulkan kesalahan: waktu masuk dan keluar sama-sama diisi dengan waktu pemindaian keluar, dan absensi pengganti diberi alasan sistem agar dapat ditemukan dan diperbaiki kemudian. Bila tidak dicentang (bawaan), baris tersebut tetap menimbulkan kesalahan, sesuai perilaku sebelumnya. Digunakan bila Mode Baris = Baris Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
+msgid "Why this employee code is ignored. Required when Ignore is checked."
+msgstr ""
+"Alasan kode karyawan ini diabaikan. Wajib diisi bila Abaikan dicentang."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
+"  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
+
+#. module: ssi_attendance_machine
+#: model:attendance_machine_model,name:ssi_attendance_machine.attendance_machine_model_demo_zkteco_k40
+msgid "ZKTeco K40"
+msgstr "ZKTeco K40"
+
+#. module: ssi_attendance_machine
+#: model:hr.attendance_reason,name:ssi_attendance_machine.hr_attendance_reason_machine_no_sign_in
+msgid "[MACHINE] No sign-in recorded"
+msgstr "[MESIN] Tidak ada catatan masuk"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__delimiter__comma
+msgid "comma (,)"
+msgstr "koma (,)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__delimiter__pipe
+msgid "pipe (|)"
+msgstr "pipa (|)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__delimiter__semicolon
+msgid "semicolon (;)"
+msgstr "titik koma (;)"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__delimiter__space
+msgid "space"
+msgstr "spasi"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__delimiter__tab
+msgid "tab"
+msgstr "tab"
