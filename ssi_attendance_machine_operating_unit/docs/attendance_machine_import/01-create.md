@@ -1,6 +1,6 @@
 # Create Attendance Machine Import
 
-> **Module:** ssi_attendance_machine_operating_unit
+> **Module:** `ssi_attendance_machine_operating_unit`
 >
 > **Extends:** ssi_attendance_machine — model `attendance_machine_import`, aksi
 > `01-create`
