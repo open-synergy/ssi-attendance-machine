@@ -1,6 +1,6 @@
 # Approve Attendance Machine Import
 
-> **Module:** ssi_attendance_machine_documenso_signing
+> **Module:** `ssi_attendance_machine_documenso_signing`
 >
 > **Extends:** ssi_attendance_machine — model `attendance_machine_import`, aksi
 > `05-approve`
