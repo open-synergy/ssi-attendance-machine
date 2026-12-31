@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-attendance-"
+"machine-14/ssi_attendance_machine/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/wizards/attendance_machine_import_data_edit.py:0
@@ -22,13 +23,15 @@ msgid ""
 "Context: Editing attendance import data line raw data\n"
 "Document: %s (sequence %s)\n"
 "Problem: Data is not a valid JSON object\n"
-"Solution: Correct the data so that it is a valid JSON object, then confirm again"
+"Solution: Correct the data so that it is a valid JSON object, then confirm "
+"again"
 msgstr ""
 "\n"
 "Konteks: Menyunting data mentah baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Data bukan objek JSON yang valid\n"
-"Solusi: Perbaiki data agar menjadi objek JSON yang valid, lalu konfirmasi kembali"
+"Solusi: Perbaiki data agar menjadi objek JSON yang valid, lalu konfirmasi "
+"kembali"
 
 #. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/wizards/attendance_machine_import_data_edit.py:0
@@ -43,7 +46,8 @@ msgstr ""
 "\n"
 "Konteks: Menyunting data mentah baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
-"Masalah: Baris ini berstatus '%s' sehingga data mentahnya tidak dapat disunting\n"
+"Masalah: Baris ini berstatus '%s' sehingga data mentahnya tidak dapat "
+"disunting\n"
 "Solusi: Hanya baris berstatus Draf atau Kesalahan yang dapat disunting"
 
 #. module: ssi_attendance_machine
@@ -86,14 +90,16 @@ msgid ""
 "Context: Processing attendance import data line\n"
 "Document: %s (sequence %s)\n"
 "Problem: Could not parse check-in datetime from the data\n"
-"Solution: Verify the datetime format in the CSV mapping matches the actual data,\n"
+"Solution: Verify the datetime format in the CSV mapping matches the actual "
+"data,\n"
 "          correct the data in this line, then retry the queue job"
 msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Tanggal dan waktu masuk tidak dapat dibaca dari data\n"
-"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan data sebenarnya,\n"
+"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan "
+"data sebenarnya,\n"
 "          perbaiki data pada baris ini, lalu ulangi pekerjaan antrean"
 
 #. module: ssi_attendance_machine
@@ -104,14 +110,16 @@ msgid ""
 "Context: Processing attendance import data line\n"
 "Document: %s (sequence %s)\n"
 "Problem: Could not parse datetime from the data\n"
-"Solution: Verify the datetime format in the CSV mapping matches the actual data,\n"
+"Solution: Verify the datetime format in the CSV mapping matches the actual "
+"data,\n"
 "          correct the data in this line, then retry the queue job"
 msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Tanggal dan waktu tidak dapat dibaca dari data\n"
-"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan data sebenarnya,\n"
+"Solusi: Pastikan format tanggal dan waktu pada pemetaan CSV sesuai dengan "
+"data sebenarnya,\n"
 "          perbaiki data pada baris ini, lalu ulangi pekerjaan antrean"
 
 #. module: ssi_attendance_machine
@@ -121,8 +129,10 @@ msgid ""
 "\n"
 "Context: Processing attendance import data line\n"
 "Document: %s (sequence %s)\n"
-"Problem: Employee code '%s' is not registered in the machine's employee list\n"
-"Solution: Register the employee code in the attendance machine configuration,\n"
+"Problem: Employee code '%s' is not registered in the machine's employee "
+"list\n"
+"Solution: Register the employee code in the attendance machine "
+"configuration,\n"
 "          correct the data in this line, then retry the queue job"
 msgstr ""
 "\n"
@@ -140,13 +150,15 @@ msgid ""
 "Context: Processing attendance import data line\n"
 "Document: %s (sequence %s)\n"
 "Problem: No CSV mapping is configured on the attendance machine\n"
-"Solution: Configure a CSV mapping on the attendance machine, then retry the queue job"
+"Solution: Configure a CSV mapping on the attendance machine, then retry the "
+"queue job"
 msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Tidak ada pemetaan CSV yang dikonfigurasi pada mesin absensi\n"
-"Solusi: Konfigurasikan pemetaan CSV pada mesin absensi, lalu ulangi pekerjaan antrean"
+"Solusi: Konfigurasikan pemetaan CSV pada mesin absensi, lalu ulangi "
+"pekerjaan antrean"
 
 #. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
@@ -163,7 +175,8 @@ msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
-"Masalah: Tidak ditemukan absensi masuk yang masih terbuka untuk karyawan '%s' pada tanggal %s\n"
+"Masalah: Tidak ditemukan absensi masuk yang masih terbuka untuk karyawan "
+"'%s' pada tanggal %s\n"
 "         yang dapat dicocokkan dengan baris keluar ini\n"
 "Solusi: Pastikan baris masuk berhasil diimpor untuk\n"
 "          karyawan dan tanggal ini, lalu ulangi pekerjaan antrean"
@@ -182,8 +195,10 @@ msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
-"Masalah: Tidak ditemukan lembar waktu yang masih terbuka untuk karyawan '%s' pada tanggal %s\n"
-"Solusi: Buat atau buka lembar waktu untuk karyawan ini yang mencakup tanggal tersebut,\n"
+"Masalah: Tidak ditemukan lembar waktu yang masih terbuka untuk karyawan '%s' "
+"pada tanggal %s\n"
+"Solusi: Buat atau buka lembar waktu untuk karyawan ini yang mencakup tanggal "
+"tersebut,\n"
 "          lalu ulangi pekerjaan antrean"
 
 #. module: ssi_attendance_machine
@@ -201,8 +216,10 @@ msgstr ""
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Kolom Jenis Baris '%s' tidak ada dalam data baris\n"
-"Solusi: Pastikan Kolom Jenis Baris yang dikonfigurasi pada pemetaan CSV sesuai dengan\n"
-"          nama kolom sebenarnya di berkas sumber, lalu ulangi pekerjaan antrean"
+"Solusi: Pastikan Kolom Jenis Baris yang dikonfigurasi pada pemetaan CSV "
+"sesuai dengan\n"
+"          nama kolom sebenarnya di berkas sumber, lalu ulangi pekerjaan "
+"antrean"
 
 #. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
@@ -212,13 +229,40 @@ msgid ""
 "Context: Processing attendance import data line\n"
 "Document: %s (sequence %s)\n"
 "Problem: Row data is empty or not valid JSON\n"
-"Solution: Reload the import data from the source file, then retry the queue job"
+"Solution: Reload the import data from the source file, then retry the queue "
+"job"
 msgstr ""
 "\n"
 "Konteks: Memproses baris data impor absensi\n"
 "Dokumen: %s (urutan %s)\n"
 "Masalah: Data baris kosong atau bukan JSON yang valid\n"
-"Solusi: Muat ulang data impor dari berkas sumber, lalu ulangi pekerjaan antrean"
+"Solusi: Muat ulang data impor dari berkas sumber, lalu ulangi pekerjaan "
+"antrean"
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Reading Excel attendance file\n"
+"Database ID: %s\n"
+"Problem: Unable to read the Excel file (%s)\n"
+"Solution: Check that the file is a valid, non-corrupted .xls/.xlsx file, and "
+"that Sheet Index points to an existing worksheet\n"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Retrying attendance import data lines\n"
+"Database ID: %s\n"
+"Problem: You are not allowed to retry the data lines of document %s\n"
+"Solution: Retry only while the document is Queue To Done, using a user that "
+"the\n"
+"          policy template allows"
+msgstr ""
 
 #. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
@@ -312,9 +356,11 @@ msgstr "Jumlah Mesin"
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sheet_index
 msgid ""
-"0-based index of the worksheet to read when File Format = Excel. Ignored for CSV / Delimited Text files."
+"0-based index of the worksheet to read when File Format = Excel. Ignored for "
+"CSV / Delimited Text files."
 msgstr ""
-"Indeks lembar kerja yang dibaca (dimulai dari 0) bila Format Berkas = Excel. Diabaikan untuk berkas CSV / Teks Berpembatas."
+"Indeks lembar kerja yang dibaca (dimulai dari 0) bila Format Berkas = Excel. "
+"Diabaikan untuk berkas CSV / Teks Berpembatas."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__message_needaction
@@ -455,6 +501,13 @@ msgid "Attendance File"
 msgstr "Berkas Absensi"
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__attendance_link_type
+#, fuzzy
+#| msgid "Attendance File"
+msgid "Attendance Link Type"
+msgstr "Berkas Absensi"
+
+#. module: ssi_attendance_machine
 #: model:ir.model,name:ssi_attendance_machine.model_attendance_machine
 #: model:ir.ui.menu,name:ssi_attendance_machine.menu_attendance_machine_configuration
 #: model:res.groups,name:ssi_attendance_machine.attendance_machine_group
@@ -592,6 +645,13 @@ msgid "Can Restart Approval"
 msgstr "Dapat Memulai Ulang Persetujuan"
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__retry_error_ok
+#, fuzzy
+#| msgid "Retry All Errors"
+msgid "Can Retry Errors"
+msgstr "Ulangi Semua Kesalahan"
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__queue_cancel_ok
 msgid "Can Start Cancel Queue"
 msgstr "Dapat Memulai Antrean Pembatalan"
@@ -638,16 +698,20 @@ msgstr ""
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__no_header
 msgid ""
-"Check if the file does not contain a header row. When checked, use column index (0-based) instead of column name."
+"Check if the file does not contain a header row. When checked, use column "
+"index (0-based) instead of column name."
 msgstr ""
-"Centang bila berkas tidak memiliki baris judul. Bila dicentang, gunakan indeks kolom (dimulai dari 0) sebagai pengganti nama kolom."
+"Centang bila berkas tidak memiliki baris judul. Bila dicentang, gunakan "
+"indeks kolom (dimulai dari 0) sebagai pengganti nama kolom."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_code
 msgid ""
-"Check to ignore this employee code on this machine. Import rows with this code are marked as ignored instead of failing."
+"Check to ignore this employee code on this machine. Import rows with this "
+"code are marked as ignored instead of failing."
 msgstr ""
-"Centang untuk mengabaikan kode karyawan ini pada mesin ini. Baris impor dengan kode ini ditandai diabaikan, bukan gagal."
+"Centang untuk mengabaikan kode karyawan ini pada mesin ini. Baris impor "
+"dengan kode ini ditandai diabaikan, bukan gagal."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_column
@@ -680,6 +744,19 @@ msgid "Check-out Time Column"
 msgstr "Kolom Waktu Keluar"
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__attendance_check_out_written
+msgid ""
+"Check-out value this data line wrote on an attendance that it did not "
+"create. On cancellation the check-out is cleared only while it still equals "
+"this value."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__closed
+msgid "Closed"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__code
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__code
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__code
@@ -699,86 +776,112 @@ msgstr "Offset Kolom"
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__employee_column
 msgid ""
-"Column name (or 0-based index if no header) containing the employee code. This code will be matched against the machine's employee list."
+"Column name (or 0-based index if no header) containing the employee code. "
+"This code will be matched against the machine's employee list."
 msgstr ""
-"Nama kolom (atau indeks dimulai dari 0 bila tanpa baris judul) yang berisi kode karyawan. Kode ini dicocokkan dengan daftar karyawan mesin."
+"Nama kolom (atau indeks dimulai dari 0 bila tanpa baris judul) yang berisi "
+"kode karyawan. Kode ini dicocokkan dengan daftar karyawan mesin."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_date_column
 msgid ""
-"Column name/index for the check-in date. Used when Row Mode = Single Row and Datetime Mode = Separate."
+"Column name/index for the check-in date. Used when Row Mode = Single Row and "
+"Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk tanggal masuk. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk tanggal masuk. Digunakan bila Mode Baris = Baris "
+"Tunggal dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_time_column
 msgid ""
-"Column name/index for the check-in time. Used when Row Mode = Single Row and Datetime Mode = Separate."
+"Column name/index for the check-in time. Used when Row Mode = Single Row and "
+"Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk waktu masuk. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk waktu masuk. Digunakan bila Mode Baris = Baris "
+"Tunggal dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_date_column
 msgid ""
-"Column name/index for the check-out date. Used when Row Mode = Single Row and Datetime Mode = Separate."
+"Column name/index for the check-out date. Used when Row Mode = Single Row "
+"and Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk tanggal keluar. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk tanggal keluar. Digunakan bila Mode Baris = Baris "
+"Tunggal dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_time_column
 msgid ""
-"Column name/index for the check-out time. Used when Row Mode = Single Row and Datetime Mode = Separate."
+"Column name/index for the check-out time. Used when Row Mode = Single Row "
+"and Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk waktu keluar. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk waktu keluar. Digunakan bila Mode Baris = Baris "
+"Tunggal dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_in_column
 msgid ""
-"Column name/index for the combined check-in datetime. Used when Row Mode = Single Row and Datetime Mode = Combined."
+"Column name/index for the combined check-in datetime. Used when Row Mode = "
+"Single Row and Datetime Mode = Combined."
 msgstr ""
-"Nama/indeks kolom untuk tanggal dan waktu masuk gabungan. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
+"Nama/indeks kolom untuk tanggal dan waktu masuk gabungan. Digunakan bila "
+"Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_column
 msgid ""
-"Column name/index for the combined check-out datetime. Used when Row Mode = Single Row and Datetime Mode = Combined."
+"Column name/index for the combined check-out datetime. Used when Row Mode = "
+"Single Row and Datetime Mode = Combined."
 msgstr ""
-"Nama/indeks kolom untuk tanggal dan waktu keluar gabungan. Digunakan bila Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
+"Nama/indeks kolom untuk tanggal dan waktu keluar gabungan. Digunakan bila "
+"Mode Baris = Baris Tunggal dan Mode Tanggal dan Waktu = Gabungan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_column
 msgid ""
-"Column name/index for the combined datetime. Used when Row Mode = Separate Rows and Datetime Mode = Combined."
+"Column name/index for the combined datetime. Used when Row Mode = Separate "
+"Rows and Datetime Mode = Combined."
 msgstr ""
-"Nama/indeks kolom untuk tanggal dan waktu gabungan. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Gabungan."
+"Nama/indeks kolom untuk tanggal dan waktu gabungan. Digunakan bila Mode "
+"Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Gabungan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_column
 msgid ""
-"Column name/index for the date. Used when Row Mode = Separate Rows and Datetime Mode = Separate."
+"Column name/index for the date. Used when Row Mode = Separate Rows and "
+"Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk tanggal. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk tanggal. Digunakan bila Mode Baris = Baris Terpisah "
+"dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_column
 msgid ""
-"Column name/index for the time. Used when Row Mode = Separate Rows and Datetime Mode = Separate."
+"Column name/index for the time. Used when Row Mode = Separate Rows and "
+"Datetime Mode = Separate."
 msgstr ""
-"Nama/indeks kolom untuk waktu. Digunakan bila Mode Baris = Baris Terpisah dan Mode Tanggal dan Waktu = Terpisah."
+"Nama/indeks kolom untuk waktu. Digunakan bila Mode Baris = Baris Terpisah "
+"dan Mode Tanggal dan Waktu = Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__row_type_column
 msgid ""
-"Column name/index that indicates whether the row is a check-in or check-out record. Used when Row Mode = Separate Rows."
+"Column name/index that indicates whether the row is a check-in or check-out "
+"record. Used when Row Mode = Separate Rows."
 msgstr ""
-"Nama/indeks kolom yang menunjukkan apakah baris merupakan catatan masuk atau keluar. Digunakan bila Mode Baris = Baris Terpisah."
+"Nama/indeks kolom yang menunjukkan apakah baris merupakan catatan masuk atau "
+"keluar. Digunakan bila Mode Baris = Baris Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_column
 msgid ""
-"Column name/index used to decide whether a row must be discarded before processing (e.g. a machine exception/validity column). Leave empty together with Exclude Values to disable this feature."
+"Column name/index used to decide whether a row must be discarded before "
+"processing (e.g. a machine exception/validity column). Leave empty together "
+"with Exclude Values to disable this feature."
 msgstr ""
-"Nama/indeks kolom yang digunakan untuk menentukan apakah suatu baris harus dibuang sebelum diproses (mis. kolom pengecualian/validitas dari mesin). Kosongkan bersama Nilai Pengecualian untuk menonaktifkan fitur ini."
+"Nama/indeks kolom yang digunakan untuk menentukan apakah suatu baris harus "
+"dibuang sebelum diproses (mis. kolom pengecualian/validitas dari mesin). "
+"Kosongkan bersama Nilai Pengecualian untuk menonaktifkan fitur ini."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__datetime_mode__combined
@@ -788,9 +891,13 @@ msgstr "Gabungan (tanggal dan waktu dalam satu bidang)"
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__exclude_values
 msgid ""
-"Comma-separated list of values in the Exclude Column that mark a row as junk/duplicate to be discarded (e.g. 'Invalid,Mengulang'). Leave empty together with Exclude Column to disable this feature."
+"Comma-separated list of values in the Exclude Column that mark a row as junk/"
+"duplicate to be discarded (e.g. 'Invalid,Mengulang'). Leave empty together "
+"with Exclude Column to disable this feature."
 msgstr ""
-"Daftar nilai pada Kolom Pengecualian yang dipisahkan koma, yang menandai baris sebagai sampah/duplikat untuk dibuang (mis. 'Invalid,Mengulang'). Kosongkan bersama Kolom Pengecualian untuk menonaktifkan fitur ini."
+"Daftar nilai pada Kolom Pengecualian yang dipisahkan koma, yang menandai "
+"baris sebagai sampah/duplikat untuk dibuang (mis. 'Invalid,Mengulang'). "
+"Kosongkan bersama Kolom Pengecualian untuk menonaktifkan fitur ini."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__company_id
@@ -843,6 +950,13 @@ msgstr ""
 "Kebijakan konfirmasi\n"
 "\n"
 "* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__created
+#, fuzzy
+#| msgid "Created by"
+msgid "Created"
+msgstr "Dibuat oleh"
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__create_uid
@@ -1121,24 +1235,39 @@ msgstr "String Format"
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__file_format
 msgid ""
 "Format of the attendance file to be imported.\n"
-"- CSV / Delimited Text: parsed using Encoding, Delimiter and Text Qualifier below.\n"
-"- Excel: parsed by worksheet using Sheet Index below; Encoding, Delimiter and Text Qualifier are ignored."
+"- CSV / Delimited Text: parsed using Encoding, Delimiter and Text Qualifier "
+"below.\n"
+"- Excel: parsed by worksheet using Sheet Index below; Encoding, Delimiter "
+"and Text Qualifier are ignored."
 msgstr ""
 "Format berkas absensi yang akan diimpor.\n"
-"- CSV / Teks Berpembatas: dibaca menggunakan Pengodean, Pembatas, dan Pengualifikasi Teks di bawah.\n"
-"- Excel: dibaca per lembar kerja menggunakan Indeks Lembar di bawah; Pengodean, Pembatas, dan Pengualifikasi Teks diabaikan."
+"- CSV / Teks Berpembatas: dibaca menggunakan Pengodean, Pembatas, dan "
+"Pengualifikasi Teks di bawah.\n"
+"- Excel: dibaca per lembar kerja menggunakan Indeks Lembar di bawah; "
+"Pengodean, Pembatas, dan Pengualifikasi Teks diabaikan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__note
 msgid ""
-"Free-form note attached to the document, used for any additional remarks or information related to the transaction."
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
 msgstr ""
-"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_attendance_machine
 #: model_terms:ir.ui.view,arch_db:ssi_attendance_machine.attendance_machine_import_view_search
 msgid "Group By"
 msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__attendance_link_type
+msgid ""
+"How this data line obtained its attendance. Created: this line created the "
+"record. Closed: this line wrote the check-out of an existing record. Linked: "
+"this line only points to an existing record. Cancelling the import reverts "
+"only what this line did."
+msgstr ""
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__id
@@ -1276,6 +1405,11 @@ msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__linked
+msgid "Linked"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__employee_ids
 msgid "List of employees registered on this machine with their machine codes."
 msgstr "Daftar karyawan yang terdaftar pada mesin ini beserta kode mesinnya."
@@ -1336,7 +1470,8 @@ msgstr ""
 "\n"
 "* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
 "* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
-"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_attendance_machine
@@ -1472,7 +1607,8 @@ msgstr ""
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__num_of_error
 msgid ""
-"Number of import data lines that failed to be converted into attendance records."
+"Number of import data lines that failed to be converted into attendance "
+"records."
 msgstr "Jumlah baris data impor yang gagal dikonversi menjadi catatan absensi."
 
 #. module: ssi_attendance_machine
@@ -1499,9 +1635,13 @@ msgstr "Jumlah baris yang dilewati dari atas sebelum mulai membaca."
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__attendance_count
 msgid ""
-"Number of unique attendance records created by this import. Data lines pointing to the same attendance record (e.g. a check-in and its matching check-out row in separate row mode) are counted only once."
+"Number of unique attendance records created by this import. Data lines "
+"pointing to the same attendance record (e.g. a check-in and its matching "
+"check-out row in separate row mode) are counted only once."
 msgstr ""
-"Jumlah catatan absensi unik yang dibuat oleh impor ini. Baris data yang merujuk ke catatan absensi yang sama (mis. baris masuk dan baris keluar yang cocok pada mode baris terpisah) hanya dihitung sekali."
+"Jumlah catatan absensi unik yang dibuat oleh impor ini. Baris data yang "
+"merujuk ke catatan absensi yang sama (mis. baris masuk dan baris keluar yang "
+"cocok pada mode baris terpisah) hanya dihitung sekali."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__message_unread_counter
@@ -1529,7 +1669,8 @@ msgstr ""
 "Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
 "\n"
 "* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra "
+"tingkat\n"
 "  perusahaan, bukan mitra pengguna penanggung jawab."
 
 #. module: ssi_attendance_machine
@@ -1545,23 +1686,29 @@ msgstr "Status pemrosesan baris data ini."
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__datetime_format
 msgid ""
-"Python strptime format string for combined datetime fields. Example: '%Y-%m-%d %H:%M:%S' or '%d/%m/%Y %H:%M'."
+"Python strptime format string for combined datetime fields. Example: '%Y-%m-"
+"%d %H:%M:%S' or '%d/%m/%Y %H:%M'."
 msgstr ""
-"String format strptime Python untuk bidang tanggal dan waktu gabungan. Contoh: '%Y-%m-%d %H:%M:%S' atau '%d/%m/%Y %H:%M'."
+"String format strptime Python untuk bidang tanggal dan waktu gabungan. "
+"Contoh: '%Y-%m-%d %H:%M:%S' atau '%d/%m/%Y %H:%M'."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__date_format
 msgid ""
-"Python strptime format string for date-only fields. Example: '%Y-%m-%d' or '%d/%m/%Y'."
+"Python strptime format string for date-only fields. Example: '%Y-%m-%d' or "
+"'%d/%m/%Y'."
 msgstr ""
-"String format strptime Python untuk bidang khusus tanggal. Contoh: '%Y-%m-%d' atau '%d/%m/%Y'."
+"String format strptime Python untuk bidang khusus tanggal. Contoh: '%Y-%m-"
+"%d' atau '%d/%m/%Y'."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__time_format
 msgid ""
-"Python strptime format string for time-only fields. Example: '%H:%M:%S' or '%H:%M'."
+"Python strptime format string for time-only fields. Example: '%H:%M:%S' or "
+"'%H:%M'."
 msgstr ""
-"String format strptime Python untuk bidang khusus waktu. Contoh: '%H:%M:%S' atau '%H:%M'."
+"String format strptime Python untuk bidang khusus waktu. Contoh: '%H:%M:%S' "
+"atau '%H:%M'."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__queue_job_id
@@ -1583,7 +1730,8 @@ msgstr "Data baris mentah dari berkas absensi, disimpan sebagai objek JSON."
 msgid ""
 "Raw row data to replace the current data line content with, as a JSON object."
 msgstr ""
-"Data baris mentah sebagai objek JSON untuk menggantikan isi baris data saat ini."
+"Data baris mentah sebagai objek JSON untuk menggantikan isi baris data saat "
+"ini."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data_ignore__reason
@@ -1595,7 +1743,8 @@ msgstr "Alasan"
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_ignore__reason
 msgid "Reason applied to every error data line that gets ignored."
 msgstr ""
-"Alasan yang diterapkan pada setiap baris data berstatus kesalahan yang diabaikan."
+"Alasan yang diterapkan pada setiap baris data berstatus kesalahan yang "
+"diabaikan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__error_message
@@ -1651,7 +1800,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__restart_ok
@@ -1703,9 +1853,11 @@ msgstr "Kolom Jenis Baris"
 #: code:addons/ssi_attendance_machine/models/attendance_machine_import_data.py:0
 #, python-format
 msgid ""
-"Row excluded before processing: column '%s' has value '%s', which matches the Exclude Values configured on the CSV mapping."
+"Row excluded before processing: column '%s' has value '%s', which matches "
+"the Exclude Values configured on the CSV mapping."
 msgstr ""
-"Baris dikecualikan sebelum diproses: kolom '%s' bernilai '%s', yang cocok dengan Nilai Pengecualian yang dikonfigurasi pada pemetaan CSV."
+"Baris dikecualikan sebelum diproses: kolom '%s' bernilai '%s', yang cocok "
+"dengan Nilai Pengecualian yang dikonfigurasi pada pemetaan CSV."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__sequence
@@ -1715,9 +1867,11 @@ msgstr "Urutan baris dari berkas sumber."
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__attendance_file_hash
 msgid ""
-"SHA-256 hash of the uploaded attendance file. Used to detect duplicate imports."
+"SHA-256 hash of the uploaded attendance file. Used to detect duplicate "
+"imports."
 msgstr ""
-"Hash SHA-256 dari berkas absensi yang diunggah. Digunakan untuk mendeteksi impor ganda."
+"Hash SHA-256 dari berkas absensi yang diunggah. Digunakan untuk mendeteksi "
+"impor ganda."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_csv_mapping__datetime_mode__separate
@@ -1841,9 +1995,11 @@ msgstr "Berkas data absensi CSV yang diekspor dari mesin."
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine__csv_mapping_id
 msgid ""
-"The CSV mapping template that defines how attendance data files from this machine should be parsed."
+"The CSV mapping template that defines how attendance data files from this "
+"machine should be parsed."
 msgstr ""
-"Templat pemetaan CSV yang menentukan cara membaca berkas data absensi dari mesin ini."
+"Templat pemetaan CSV yang menentukan cara membaca berkas data absensi dari "
+"mesin ini."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__machine_id
@@ -1863,16 +2019,20 @@ msgstr "Merek/model perangkat mesin absensi ini."
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__employee_code
 msgid ""
-"The employee identifier as recorded in the attendance machine file. This code is used to match file rows to the employee record."
+"The employee identifier as recorded in the attendance machine file. This "
+"code is used to match file rows to the employee record."
 msgstr ""
-"Pengenal karyawan sebagaimana tercatat dalam berkas mesin absensi. Kode ini digunakan untuk mencocokkan baris berkas dengan catatan karyawan."
+"Pengenal karyawan sebagaimana tercatat dalam berkas mesin absensi. Kode ini "
+"digunakan untuk mencocokkan baris berkas dengan catatan karyawan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__employee_id
 msgid ""
-"The employee record in Odoo. Required unless the employee code is flagged as ignored."
+"The employee record in Odoo. Required unless the employee code is flagged as "
+"ignored."
 msgstr ""
-"Catatan karyawan di Odoo. Wajib diisi kecuali kode karyawan ditandai diabaikan."
+"Catatan karyawan di Odoo. Wajib diisi kecuali kode karyawan ditandai "
+"diabaikan."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data_ignore__data_id
@@ -1963,16 +2123,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draft'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_attendance_machine
@@ -2063,16 +2226,20 @@ msgstr "Validator"
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_in_value
 msgid ""
-"Value in the Row Type Column that identifies a check-in row. Used when Row Mode = Separate Rows."
+"Value in the Row Type Column that identifies a check-in row. Used when Row "
+"Mode = Separate Rows."
 msgstr ""
-"Nilai pada Kolom Jenis Baris yang menandai baris masuk. Digunakan bila Mode Baris = Baris Terpisah."
+"Nilai pada Kolom Jenis Baris yang menandai baris masuk. Digunakan bila Mode "
+"Baris = Baris Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__sign_out_value
 msgid ""
-"Value in the Row Type Column that identifies a check-out row. Used when Row Mode = Separate Rows."
+"Value in the Row Type Column that identifies a check-out row. Used when Row "
+"Mode = Separate Rows."
 msgstr ""
-"Nilai pada Kolom Jenis Baris yang menandai baris keluar. Digunakan bila Mode Baris = Baris Terpisah."
+"Nilai pada Kolom Jenis Baris yang menandai baris keluar. Digunakan bila Mode "
+"Baris = Baris Terpisah."
 
 #. module: ssi_attendance_machine
 #: model:res.groups,name:ssi_attendance_machine.attendance_machine_import_viewer_group
@@ -2113,9 +2280,27 @@ msgstr "Barat (Windows-1252)"
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_csv_mapping__allow_sign_out_only
 msgid ""
-"When checked, a sign-out row that finds no open check-in attendance to close creates a placeholder attendance instead of raising an error: check-in and check-out are both set to the sign-out scan time, and the placeholder is tagged with a system reason so it can be found and corrected later. When unchecked (default), such a row still raises an error, matching the previous behavior. Used when Row Mode = Separate Rows."
+"When checked, a sign-out row that finds no open check-in attendance to close "
+"creates a placeholder attendance instead of raising an error: check-in and "
+"check-out are both set to the sign-out scan time, and the placeholder is "
+"tagged with a system reason so it can be found and corrected later. When "
+"unchecked (default), such a row still raises an error, matching the previous "
+"behavior. Used when Row Mode = Separate Rows."
 msgstr ""
-"Bila dicentang, baris keluar yang tidak menemukan absensi masuk terbuka untuk ditutup akan membuat absensi pengganti, bukan menimbulkan kesalahan: waktu masuk dan keluar sama-sama diisi dengan waktu pemindaian keluar, dan absensi pengganti diberi alasan sistem agar dapat ditemukan dan diperbaiki kemudian. Bila tidak dicentang (bawaan), baris tersebut tetap menimbulkan kesalahan, sesuai perilaku sebelumnya. Digunakan bila Mode Baris = Baris Terpisah."
+"Bila dicentang, baris keluar yang tidak menemukan absensi masuk terbuka "
+"untuk ditutup akan membuat absensi pengganti, bukan menimbulkan kesalahan: "
+"waktu masuk dan keluar sama-sama diisi dengan waktu pemindaian keluar, dan "
+"absensi pengganti diberi alasan sistem agar dapat ditemukan dan diperbaiki "
+"kemudian. Bila tidak dicentang (bawaan), baris tersebut tetap menimbulkan "
+"kesalahan, sesuai perilaku sebelumnya. Digunakan bila Mode Baris = Baris "
+"Terpisah."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__retry_error_ok
+msgid ""
+"Whether the current user may retry the data lines of this import. Decided by "
+"the policy template."
+msgstr ""
 
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
@@ -2137,6 +2322,11 @@ msgstr ""
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
 "* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
 "  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__attendance_check_out_written
+msgid "Written Check-out"
+msgstr ""
 
 #. module: ssi_attendance_machine
 #: model:attendance_machine_model,name:ssi_attendance_machine.attendance_machine_model_demo_zkteco_k40
