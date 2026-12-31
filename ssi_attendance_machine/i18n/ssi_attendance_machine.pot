@@ -155,6 +155,29 @@ msgid ""
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Reading Excel attendance file\n"
+"Database ID: %s\n"
+"Problem: Unable to read the Excel file (%s)\n"
+"Solution: Check that the file is a valid, non-corrupted .xls/.xlsx file, and that Sheet Index points to an existing worksheet\n"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: code:addons/ssi_attendance_machine/models/attendance_machine_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Retrying attendance import data lines\n"
+"Database ID: %s\n"
+"Problem: You are not allowed to retry the data lines of document %s\n"
+"Solution: Retry only while the document is Queue To Done, using a user that the\n"
+"          policy template allows"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: code:addons/ssi_attendance_machine/models/attendance_machine_employee.py:0
 #, python-format
 msgid ""
@@ -371,6 +394,11 @@ msgid "Attendance File"
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__attendance_link_type
+msgid "Attendance Link Type"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model,name:ssi_attendance_machine.model_attendance_machine
 #: model:ir.ui.menu,name:ssi_attendance_machine.menu_attendance_machine_configuration
 #: model:res.groups,name:ssi_attendance_machine.attendance_machine_group
@@ -508,6 +536,11 @@ msgid "Can Restart Approval"
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__retry_error_ok
+msgid "Can Retry Errors"
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import__queue_cancel_ok
 msgid "Can Start Cancel Queue"
 msgstr ""
@@ -589,6 +622,19 @@ msgstr ""
 #. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__check_out_time_column
 msgid "Check-out Time Column"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__attendance_check_out_written
+msgid ""
+"Check-out value this data line wrote on an attendance that it did not "
+"create. On cancellation the check-out is cleared only while it still equals "
+"this value."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__closed
+msgid "Closed"
 msgstr ""
 
 #. module: ssi_attendance_machine
@@ -749,6 +795,11 @@ msgid ""
 "Confirm policy\n"
 "\n"
 "* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__created
+msgid "Created"
 msgstr ""
 
 #. module: ssi_attendance_machine
@@ -1035,6 +1086,15 @@ msgid "Group By"
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import_data__attendance_link_type
+msgid ""
+"How this data line obtained its attendance. Created: this line created the "
+"record. Closed: this line wrote the check-out of an existing record. Linked:"
+" this line only points to an existing record. Cancelling the import reverts "
+"only what this line did."
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine__id
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_csv_mapping__id
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_employee__id
@@ -1167,6 +1227,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_ignore__write_date
 #: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_model__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields.selection,name:ssi_attendance_machine.selection__attendance_machine_import_data__attendance_link_type__linked
+msgid "Linked"
 msgstr ""
 
 #. module: ssi_attendance_machine
@@ -1967,6 +2032,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_attendance_machine
+#: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_import__retry_error_ok
+msgid ""
+"Whether the current user may retry the data lines of this import. Decided by"
+" the policy template."
+msgstr ""
+
+#. module: ssi_attendance_machine
 #: model:ir.model.fields,help:ssi_attendance_machine.field_attendance_machine_employee__ignore_reason
 msgid "Why this employee code is ignored. Required when Ignore is checked."
 msgstr ""
@@ -1979,6 +2051,11 @@ msgid ""
 "* 'draft' is the only base state provided by this mixin.\n"
 "* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
 "  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_attendance_machine
+#: model:ir.model.fields,field_description:ssi_attendance_machine.field_attendance_machine_import_data__attendance_check_out_written
+msgid "Written Check-out"
 msgstr ""
 
 #. module: ssi_attendance_machine
