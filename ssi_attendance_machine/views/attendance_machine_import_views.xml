@@ -93,6 +93,12 @@
                         attrs="{'readonly': [('state','!=','draft')]}"
                     />
             </xpath>
+            <xpath
+                    expr="//page[@name='policy']/group[@name='policy_2']"
+                    position="inside"
+                >
+                <field name="retry_error_ok" />
+            </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="import_data" string="Import Data">
                     <div>
@@ -110,7 +116,7 @@
                                 type="object"
                                 class="btn-secondary ml-2"
                                 icon="fa-refresh"
-                                attrs="{'invisible':[('state','!=','queue_done')]}"
+                                attrs="{'invisible':['|',('state','!=','queue_done'),('retry_error_ok','=',False)]}"
                             />
                         <button
                                 name="%(attendance_machine_import_ignore_action)d"
@@ -147,7 +153,7 @@
                                     string="Retry"
                                     type="object"
                                     icon="fa-refresh"
-                                    attrs="{'invisible': [('state','not in',('draft','error'))]}"
+                                    attrs="{'invisible': ['|', ('state','not in',('draft','error')), ('parent.retry_error_ok','=',False)]}"
                                 />
                             <button
                                     name="action_open_ignore_wizard"
@@ -170,6 +176,11 @@
                                     <field name="sequence" readonly="1" />
                                     <field name="employee_id" readonly="1" />
                                     <field name="attendance_id" readonly="1" />
+                                    <field name="attendance_link_type" readonly="1" />
+                                    <field
+                                            name="attendance_check_out_written"
+                                            readonly="1"
+                                        />
                                     <field name="state" widget="badge" readonly="1" />
                                 </group>
                                 <group>

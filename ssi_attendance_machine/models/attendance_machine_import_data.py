@@ -10,6 +10,7 @@ import pytz
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.osv import expression
 from odoo.tools import config
 
 _logger = logging.getLogger(__name__)
@@ -47,6 +48,28 @@ class AttendanceMachineImportData(models.Model):
         comodel_name="hr.timesheet_attendance",
         ondelete="set null",
         help="The timesheet attendance record created from this data line.",
+    )
+    attendance_link_type = fields.Selection(
+        string="Attendance Link Type",
+        selection=[
+            ("created", "Created"),
+            ("closed", "Closed"),
+            ("linked", "Linked"),
+        ],
+        readonly=True,
+        copy=False,
+        help="How this data line obtained its attendance. Created: this line "
+        "created the record. Closed: this line wrote the check-out of an "
+        "existing record. Linked: this line only points to an existing "
+        "record. Cancelling the import reverts only what this line did.",
+    )
+    attendance_check_out_written = fields.Datetime(
+        string="Written Check-out",
+        readonly=True,
+        copy=False,
+        help="Check-out value this data line wrote on an attendance that it "
+        "did not create. On cancellation the check-out is cleared only "
+        "while it still equals this value.",
     )
     employee_id = fields.Many2one(
         string="Employee",
@@ -89,6 +112,55 @@ class AttendanceMachineImportData(models.Model):
         copy=False,
         help="Queue job that processes this data line.",
     )
+
+    def name_get(self):
+        """Display a line as its import document and row sequence.
+
+        :return: list of ``(id, display_name)`` tuples, one per record,
+            formatted ``<import document name or '/'> #<sequence>``
+        """
+        result = []
+        for record in self:
+            name = "%s #%s" % (record.import_id.name or "/", record.sequence)
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self,
+        name,
+        args=None,
+        operator="ilike",
+        limit=100,
+        name_get_uid=None,
+    ):
+        """Search lines by import document name or employee name.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("import_id.name", operator, name),
+            ("employee_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     # -------------------------------------------------------------------------
     # Helpers
@@ -193,6 +265,10 @@ class AttendanceMachineImportData(models.Model):
         :param att_date: attendance date
         :param dt_utc: sign-out scan time (UTC, naive) used for both
             ``check_in`` and ``check_out``
+        The line's ``attendance_link_type`` is set here, because only
+        this method knows whether the placeholder was created
+        (``created``) or reused (``linked``).
+
         :return: id of the placeholder (or reused) attendance
         :raises UserError: if no open timesheet covers ``att_date``
         """
@@ -208,6 +284,7 @@ class AttendanceMachineImportData(models.Model):
             limit=1,
         )
         if existing:
+            self.attendance_link_type = "linked"
             return existing.id
         sheet = self._find_sheet(employee, att_date)
         if not sheet:
@@ -234,6 +311,7 @@ Solution: Create or open a timesheet for this employee covering the date,
             "ssi_attendance_machine.hr_attendance_reason_machine_no_sign_in"
         ).id
         att = Attendance.create(vals)
+        self.attendance_link_type = "created"
         return att.id
 
     def _prepare_attendance_vals(
@@ -492,6 +570,11 @@ Solution: Create or open a timesheet for this employee covering the date,
         Idempotent: if ``attendance_id`` is already set, does nothing,
         so a retry never creates a duplicate.
 
+        Also records on ``attendance_link_type`` what this line did to
+        the attendance, and on ``attendance_check_out_written`` the
+        check-out it wrote on an attendance it did not create, so that
+        ``_cancel_attendance`` can revert exactly that.
+
         :return: ``True`` when the line already resolved itself
             (currently: excluded rows and ignored employee codes, written to
             ``state='ignored'``),
@@ -605,8 +688,9 @@ Solution: Create or open a timesheet for this employee covering the date,
             )
             if existing:
                 if check_out_utc and not existing.check_out:
-                    existing.check_out = check_out_utc
-                self.attendance_id = existing.id
+                    self._close_attendance(existing, check_out_utc)
+                else:
+                    self._link_attendance(existing, "linked")
             else:
                 # Level 2: a check-in-only row closes an earlier open
                 # attendance for the same employee/date, regardless of
@@ -621,8 +705,7 @@ Solution: Create or open a timesheet for this employee covering the date,
                     else Attendance
                 )
                 if open_attendance:
-                    open_attendance.check_out = check_in_utc
-                    self.attendance_id = open_attendance.id
+                    self._close_attendance(open_attendance, check_in_utc)
                 else:
                     # Level 3: nothing to merge with -- create a new
                     # attendance record.
@@ -631,7 +714,7 @@ Solution: Create or open a timesheet for this employee covering the date,
                             employee, sheet, att_date, check_in_utc, check_out_utc
                         )
                     )
-                    self.attendance_id = att.id
+                    self._link_attendance(att, "created")
 
         elif mapping.row_mode == "separate":
             row_type_column = mapping.row_type_column or ""
@@ -699,12 +782,12 @@ Solution: Create or open a timesheet for this employee covering the date,
                     limit=1,
                 )
                 if existing:
-                    self.attendance_id = existing.id
+                    self._link_attendance(existing, "linked")
                 else:
                     att = Attendance.create(
                         self._prepare_attendance_vals(employee, sheet, att_date, dt_utc)
                     )
-                    self.attendance_id = att.id
+                    self._link_attendance(att, "created")
 
             elif row_type in mapping._get_sign_value_tokens("out"):
                 # Check-out row: find the most recent open attendance for this
@@ -719,8 +802,7 @@ Solution: Create or open a timesheet for this employee covering the date,
                     limit=1,
                 )
                 if existing:
-                    existing.check_out = dt_utc
-                    self.attendance_id = existing.id
+                    self._close_attendance(existing, dt_utc)
                 elif mapping.allow_sign_out_only:
                     self.attendance_id = self._create_sign_out_only_attendance(
                         employee, att_date, dt_utc
@@ -744,15 +826,87 @@ Solution: Verify the check-in row was imported successfully for this
                         )
                     )
 
-    def _cancel_attendance(self):
-        """
-        Remove the linked hr.timesheet_attendance record and clear the link.
+    def _link_attendance(self, attendance, link_type):
+        """Point this line at an attendance and record how it got it.
+
+        :param attendance: ``hr.timesheet_attendance`` record
+        :param link_type: ``created``, ``closed`` or ``linked``
         """
         self.ensure_one()
-        if self.attendance_id:
-            att = self.attendance_id
-            self.attendance_id = False
-            att.unlink()
+        self.write(
+            {
+                "attendance_id": attendance.id,
+                "attendance_link_type": link_type,
+            }
+        )
+
+    def _close_attendance(self, attendance, check_out):
+        """Write the check-out of an existing attendance and link it.
+
+        :param attendance: ``hr.timesheet_attendance`` record this line
+            did not create
+        :param check_out: check-out datetime (UTC, naive) to write
+        """
+        self.ensure_one()
+        attendance.check_out = check_out
+        self._link_attendance(attendance, "closed")
+        self.attendance_check_out_written = check_out
+
+    def _is_attendance_held_elsewhere(self, attendance):
+        """Tell whether another, non-cancelled import still needs it.
+
+        Searched under ``sudo`` so record rules cannot hide another
+        document that relies on the attendance.
+
+        :param attendance: ``hr.timesheet_attendance`` record
+        :return: ``True`` when a ``done`` data line of another import
+            document that is not ``cancel`` points to ``attendance``
+        """
+        self.ensure_one()
+        return bool(
+            self.sudo().search_count(
+                [
+                    ("attendance_id", "=", attendance.id),
+                    ("state", "=", "done"),
+                    ("import_id", "!=", self.import_id.id),
+                    ("import_id.state", "!=", "cancel"),
+                ]
+            )
+        )
+
+    def _cancel_attendance(self):
+        """Revert what this line did to its attendance and unlink them.
+
+        - ``created``: delete the attendance, unless a ``done`` line of
+          another non-cancelled import still points to it.
+        - ``closed``: clear ``check_out`` only while it still equals
+          the value this line wrote.
+        - ``linked`` or empty (lines processed before the link type was
+          recorded): leave the attendance untouched.
+
+        In every case ``attendance_id``, ``attendance_link_type`` and
+        ``attendance_check_out_written`` of the line are cleared.
+        """
+        self.ensure_one()
+        attendance = self.attendance_id
+        link_type = self.attendance_link_type
+        written = self.attendance_check_out_written
+        self.write(
+            {
+                "attendance_id": False,
+                "attendance_link_type": False,
+                "attendance_check_out_written": False,
+            }
+        )
+        if not attendance:
+            # Already deleted by the job of another line of this import.
+            return
+        if link_type == "created":
+            if not self._is_attendance_held_elsewhere(attendance):
+                attendance.unlink()
+        elif link_type == "closed":
+            if attendance.check_out == written:
+                attendance.check_out = False
 
     # -------------------------------------------------------------------------
     # Action methods
@@ -888,8 +1042,11 @@ Solution: Fill in the ignore reason before ignoring this line"""
         Does not call ``import_id._try_action_done()``: the document
         cannot be considered finished while a retry has merely been
         scheduled, not actually run.
+
+        :raises UserError: when the user may not retry the import
         """
         self.ensure_one()
+        self.import_id._check_retry_error_policy()
         self.write({"state": "draft", "error_message": False})
         if self.queue_job_id:
             self.queue_job_id.requeue()

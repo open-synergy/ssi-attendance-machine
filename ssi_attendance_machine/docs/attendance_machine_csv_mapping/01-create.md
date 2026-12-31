@@ -1,6 +1,6 @@
 # Create Attendance Machine CSV Mapping
 
-> **Module:** ssi_attendance_machine
+> **Module:** `ssi_attendance_machine`
 >
 > **Model:** `attendance_machine_csv_mapping`
 >

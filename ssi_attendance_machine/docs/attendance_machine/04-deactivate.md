@@ -1,6 +1,6 @@
 # Deactivate Attendance Machine
 
-> **Module:** ssi_attendance_machine
+> **Module:** `ssi_attendance_machine`
 >
 > **Model:** `attendance_machine`
 >

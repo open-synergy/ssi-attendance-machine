@@ -448,6 +448,10 @@ class TestUiAttendanceMachineImport(HttpSavepointCase):
         transition is base.automation-driven, not a click (see class
         docstring and Keputusan Desain, issue
         open-synergy/ssi-attendance-machine#31).
+
+        The ``admin`` login belongs to the Validator group, hence to
+        the User group, so ``retry_error_ok`` is granted on this Queue
+        To Done record and the Retry buttons are shown.
         """
         self.start_tour(
             "/web",

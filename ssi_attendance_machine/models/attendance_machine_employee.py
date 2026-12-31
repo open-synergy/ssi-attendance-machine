@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class AttendanceMachineEmployee(models.Model):  # pylint: disable=too-few-public-methods
@@ -59,6 +60,58 @@ class AttendanceMachineEmployee(models.Model):  # pylint: disable=too-few-public
         string="Ignore Reason",
         help="Why this employee code is ignored. Required when Ignore is checked.",
     )
+
+    def name_get(self):
+        """Display a line as its code followed by the employee name.
+
+        :return: list of ``(id, display_name)`` tuples, one per record,
+            formatted ``<employee_code or '/'> - <employee name>``
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.employee_code or "/",
+                record.employee_id.name or "",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self,
+        name,
+        args=None,
+        operator="ilike",
+        limit=100,
+        name_get_uid=None,
+    ):
+        """Search lines by machine employee code or employee name.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("employee_code", operator, name),
+            ("employee_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.constrains("ignore_code", "employee_id", "ignore_reason")
     def _constrains_ignore_code(self):
