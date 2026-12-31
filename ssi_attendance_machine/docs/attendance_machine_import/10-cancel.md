@@ -1,6 +1,6 @@
 # Cancel Attendance Machine Import
 
-> **Module:** ssi_attendance_machine
+> **Module:** `ssi_attendance_machine`
 >
 > **Model:** `attendance_machine_import`
 >
@@ -43,8 +43,16 @@
 - Status immediately changes to **Queue To Cancel** (`queue_cancel`) via
   `action_queue_cancel` (the wizard's `_method_to_run_from_wizard`). The selected Reason
   is stored on the document, and a queue job is started for every **Import Data** row
-  that already has a linked attendance record, to remove that `hr.timesheet_attendance`
-  record.
+  that already has a linked attendance record, to revert only what that row did.
+- The **Attendance Link Type** of each row decides what happens to its
+  `hr.timesheet_attendance` record:
+  - **Created**: the record is removed, unless a **Done** row of another import that is
+    not **Cancelled** also links to it.
+  - **Closed**: the check-out written by the row is cleared, only when it has not been
+    changed since. The record itself is kept.
+  - **Linked**, or empty (rows processed before the link type was recorded): the record
+    is kept unchanged.
+- In every case the row no longer points to the record.
 - Once every cancellation queue job finishes and **To Cancel Queue Job Batch State**
   (`cancel_queue_job_batch_state`) becomes **Finished**, a `base.automation` calls
   `action_recompute_queue_cancel_result` on its own, which finally changes status to

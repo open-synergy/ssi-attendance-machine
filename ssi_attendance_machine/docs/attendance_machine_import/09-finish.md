@@ -1,6 +1,6 @@
 # Finish Attendance Machine Import
 
-> **Module:** ssi_attendance_machine
+> **Module:** `ssi_attendance_machine`
 >
 > **Model:** `attendance_machine_import`
 >
@@ -36,10 +36,15 @@
   independently of the automation above — this covers rows resolved through
   **Retry**/**Retry All Errors**, whose queue job may finish outside any batch, or in a
   batch that already turned **Finished** before the retry.
+- **Config:** An active `policy.template` for this model grants `retry_error_ok` in
+  status **Queue To Done** to the actor's group. The template shipped with this module
+  grants it to _Attendance Machine Import — User_.
 - **Access:** User is in group _Attendance Machine Import — User_ (or above) to use
   **Requeue**, **Recompute Queue Done Result**, **Retry All Errors**, and the row-level
-  **Retry**, **Ignore**, and **Edit Data** buttons — all of them require write access
-  and none is guarded by a dedicated policy field.
+  **Retry**, **Ignore**, and **Edit Data** buttons. **Retry All Errors** and the
+  row-level **Retry** are guarded by the `retry_error_ok` policy field: they are only
+  shown, and only accepted, when it is granted. The other buttons require write access
+  and are not guarded by a dedicated policy field.
 
 ## Flow
 

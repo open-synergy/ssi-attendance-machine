@@ -1,0 +1,336 @@
+setup:
+  steps:
+    - step: "Create attendance machine"
+      action: "create"
+      model: "attendance_machine"
+      save_as: "machine"
+      values:
+        name: "Retry Policy Test Machine"
+        code: "/"
+
+scenarios:
+  - name: "Retry policy - a User retries a line of a Queue To Done import"
+    steps:
+      - step: "Create retry_user"
+        action: "create"
+        model: "res.users"
+        save_as: "retry_user"
+        context:
+          no_reset_password: true
+        values:
+          name: "Retry Policy retry_user"
+          login: "EVAL: 'bl83_retry_user_%s' % registry['machine'].id"
+          groups_id:
+            "EVAL: [(6, 0, [env.ref('base.group_user').id,
+            env.ref('ssi_attendance_machine.attendance_machine_import_user_group').id])]"
+
+      - step: "Create the import owned by retry_user"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "machine_import"
+        values:
+          date: "2026-02-10"
+          machine_id: "REC: machine.id"
+          user_id: "REC: retry_user.id"
+
+      - step: "Move the import to queue_done"
+        action: "write"
+        target: "machine_import"
+        values:
+          state: "queue_done"
+
+      - step: "Create error line 1"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_1"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 1
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Create error line 2"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_2"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 2
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Assert retry_error_ok is True for retry_user"
+        action: "assert"
+        target: "machine_import"
+        as_user: "REC: retry_user"
+        refresh: true
+        asserts:
+          retry_error_ok:
+            type: "value"
+            operator: "is_truthy"
+
+      - step: "retry_user calls action_retry on line_1"
+        action: "call"
+        target: "line_1"
+        method: "action_retry"
+        as_user: "REC: retry_user"
+
+      - step: "Assert line_1 is draft"
+        action: "assert"
+        target: "line_1"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Assert the line got a queue job"
+        action: "assert"
+        target: "line_1"
+        refresh: true
+        asserts:
+          queue_job_id:
+            type: "value"
+            operator: "is_truthy"
+
+  - name: "Retry policy - a User retries all error lines of a Queue To Done import"
+    steps:
+      - step: "Create retry_user"
+        action: "create"
+        model: "res.users"
+        save_as: "retry_user"
+        context:
+          no_reset_password: true
+        values:
+          name: "Retry Policy retry_user"
+          login: "EVAL: 'bl83_retry_user_%s' % registry['machine'].id"
+          groups_id:
+            "EVAL: [(6, 0, [env.ref('base.group_user').id,
+            env.ref('ssi_attendance_machine.attendance_machine_import_user_group').id])]"
+
+      - step: "Create the import owned by retry_user"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "machine_import"
+        values:
+          date: "2026-02-10"
+          machine_id: "REC: machine.id"
+          user_id: "REC: retry_user.id"
+
+      - step: "Move the import to queue_done"
+        action: "write"
+        target: "machine_import"
+        values:
+          state: "queue_done"
+
+      - step: "Create error line 1"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_1"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 1
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Create error line 2"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_2"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 2
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "retry_user calls action_retry_all_error on machine_import"
+        action: "call"
+        target: "machine_import"
+        method: "action_retry_all_error"
+        as_user: "REC: retry_user"
+
+      - step: "Assert line_1 is draft"
+        action: "assert"
+        target: "line_1"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Assert line_2 is draft"
+        action: "assert"
+        target: "line_2"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Retry policy - a Viewer cannot retry"
+    steps:
+      - step: "Create viewer_user"
+        action: "create"
+        model: "res.users"
+        save_as: "viewer_user"
+        context:
+          no_reset_password: true
+        values:
+          name: "Retry Policy viewer_user"
+          login: "EVAL: 'bl83_viewer_user_%s' % registry['machine'].id"
+          groups_id:
+            "EVAL: [(6, 0, [env.ref('base.group_user').id,
+            env.ref('ssi_attendance_machine.attendance_machine_import_viewer_group').id])]"
+
+      - step: "Create the import owned by viewer_user"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "machine_import"
+        values:
+          date: "2026-02-10"
+          machine_id: "REC: machine.id"
+          user_id: "REC: viewer_user.id"
+
+      - step: "Move the import to queue_done"
+        action: "write"
+        target: "machine_import"
+        values:
+          state: "queue_done"
+
+      - step: "Create error line 1"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_1"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 1
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Create error line 2"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_2"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 2
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Assert retry_error_ok is False for viewer_user"
+        action: "assert"
+        target: "machine_import"
+        as_user: "REC: viewer_user"
+        refresh: true
+        asserts:
+          retry_error_ok:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "viewer_user calls action_retry on line_1"
+        action: "call"
+        target: "line_1"
+        method: "action_retry"
+        as_user: "REC: viewer_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "You are not allowed to retry"
+
+      - step: "viewer_user calls action_retry_all_error on machine_import"
+        action: "call"
+        target: "machine_import"
+        method: "action_retry_all_error"
+        as_user: "REC: viewer_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "You are not allowed to retry"
+
+      - step: "Assert line_1 is error"
+        action: "assert"
+        target: "line_1"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "error"
+
+      - step: "Assert line_2 is error"
+        action: "assert"
+        target: "line_2"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "error"
+
+  - name: "Retry policy - a User cannot retry while the import is in Draft"
+    steps:
+      - step: "Create retry_user"
+        action: "create"
+        model: "res.users"
+        save_as: "retry_user"
+        context:
+          no_reset_password: true
+        values:
+          name: "Retry Policy retry_user"
+          login: "EVAL: 'bl83_retry_user_%s' % registry['machine'].id"
+          groups_id:
+            "EVAL: [(6, 0, [env.ref('base.group_user').id,
+            env.ref('ssi_attendance_machine.attendance_machine_import_user_group').id])]"
+
+      - step: "Create the import owned by retry_user"
+        action: "create"
+        model: "attendance_machine_import"
+        save_as: "machine_import"
+        values:
+          date: "2026-02-10"
+          machine_id: "REC: machine.id"
+          user_id: "REC: retry_user.id"
+
+      - step: "Create error line 1"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_1"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 1
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Create error line 2"
+        action: "create"
+        model: "attendance_machine_import.data"
+        save_as: "line_2"
+        values:
+          import_id: "REC: machine_import.id"
+          sequence: 2
+          state: "error"
+          error_message: "Employee code was not yet registered"
+
+      - step: "Assert retry_error_ok is False for retry_user"
+        action: "assert"
+        target: "machine_import"
+        as_user: "REC: retry_user"
+        refresh: true
+        asserts:
+          retry_error_ok:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "retry_user calls action_retry on line_1"
+        action: "call"
+        target: "line_1"
+        method: "action_retry"
+        as_user: "REC: retry_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "You are not allowed to retry"
+
+      - step: "Assert line_1 is error"
+        action: "assert"
+        target: "line_1"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "error"

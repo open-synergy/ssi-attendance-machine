@@ -72,6 +72,7 @@ class AttendanceMachineImport(models.Model):  # pylint: disable=too-few-public-m
         "restart_ok",
         "done_ok",
         "queue_done_ok",
+        "retry_error_ok",
         "manual_number_ok",
     ]
     _header_button_order = [
@@ -97,6 +98,13 @@ class AttendanceMachineImport(models.Model):  # pylint: disable=too-few-public-m
     # Sequence attribute
     _create_sequence_state = "done"
 
+    retry_error_ok = fields.Boolean(
+        string="Can Retry Errors",
+        compute="_compute_policy",
+        compute_sudo=True,
+        help="Whether the current user may retry the data lines of this "
+        "import. Decided by the policy template.",
+    )
     date = fields.Date(
         string="Date",
         required=True,
@@ -240,6 +248,13 @@ Solution: Check the existing import or use a different file"""
         """
         Delete existing data lines, read the attendance file, and create
         one data line per row with the raw row data stored as JSON.
+
+        The first ``offset_row`` rows are skipped, then the leftmost
+        ``offset_column`` cells of every remaining row are dropped before
+        empty line and header detection. Without a header row, the numeric
+        column keys therefore restart at ``"0"`` after the cut.
+
+        :return: ``True``
         """
         self.ensure_one()
 
@@ -254,6 +269,7 @@ Solution: Check the existing import or use a different file"""
         self.attendance_file_hash = hashlib.sha256(file_content).hexdigest()
 
         offset_row = mapping.offset_row if mapping else 0
+        offset_column = mapping.offset_column if mapping else 0
         no_header = mapping.no_header if mapping else False
         skip_empty = mapping.skip_empty_lines if mapping else False
 
@@ -267,6 +283,8 @@ Solution: Check the existing import or use a different file"""
             # Skip offset rows from the top
             if i < offset_row:
                 continue
+            # Skip offset columns from the left
+            row = row[offset_column:]
             # Skip empty lines
             if skip_empty and not any(cell.strip() for cell in row):
                 continue
@@ -338,17 +356,22 @@ Solution: Check the existing import or use a different file"""
             book = xlrd.open_workbook(file_contents=file_content)
             sheet = book.sheet_by_index(mapping.sheet_index)
         except Exception as error:  # pylint: disable=broad-except
-            error_message = """
+            error_message = (
+                _(  # pylint: disable=translation-positional-used
+                    """
 Context: Reading Excel attendance file
 Database ID: %s
 Problem: Unable to read the Excel file (%s)
 Solution: Check that the file is a valid, non-corrupted .xls/.xlsx file, \
 and that Sheet Index points to an existing worksheet
-""" % (
-                self.id,
-                error,
+"""
+                )
+                % (
+                    self.id,
+                    error,
+                )
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
 
         return [
             [
@@ -442,10 +465,38 @@ and that Sheet Index points to an existing worksheet
     def _retry_all_error(self):
         """Call ``action_retry`` on each data line returned by
         ``_get_error_data``.
+
+        :raises UserError: when the user may not retry this import
         """
         self.ensure_one()
+        self._check_retry_error_policy()
         for data_line in self._get_error_data():
             data_line.action_retry()
+
+    def _check_retry_error_policy(self):
+        """Refuse a retry that the policy template does not allow.
+
+        ``retry_error_ok`` depends on the current user and state, while
+        its compute only depends on the policy template, so the cached
+        value is dropped before it is read. Under ``sudo`` the user id
+        is preserved, so the calling user is the one evaluated.
+
+        :raises UserError: when ``retry_error_ok`` is ``False``
+        """
+        self.ensure_one()
+        self.invalidate_cache(["retry_error_ok"], self.ids)
+        if not self.retry_error_ok:
+            raise UserError(
+                _(  # pylint: disable=translation-positional-used
+                    """
+Context: Retrying attendance import data lines
+Database ID: %s
+Problem: You are not allowed to retry the data lines of document %s
+Solution: Retry only while the document is Queue To Done, using a user that the
+          policy template allows"""
+                )
+                % (self.id, self.name or str(self.id))
+            )
 
     def action_open_attendances(self):
         """Open the attendances created by the selected imports.
@@ -590,6 +641,7 @@ and that Sheet Index points to an existing worksheet
             "cancel_ok",
             "restart_ok",
             "manual_number_ok",
+            "retry_error_ok",
         ]
         res += policy_field
         return res

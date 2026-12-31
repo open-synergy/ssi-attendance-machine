@@ -1,6 +1,6 @@
 # Activate Attendance Machine Model
 
-> **Module:** ssi_attendance_machine
+> **Module:** `ssi_attendance_machine`
 >
 > **Model:** `attendance_machine_model`
 >

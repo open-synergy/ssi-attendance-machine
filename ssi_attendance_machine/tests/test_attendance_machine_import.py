@@ -21,6 +21,161 @@ class TestAttendanceMachineImport(YamlTransactionCase):
         """Run the ``attendance_machine_import`` YAML scenario."""
         self.run_yaml_scenario("test_data_attendance_machine_import.yaml")
 
+    def test_attendance_machine_import_cancel(self):
+        """Run the cancel-reverts-only-own-changes YAML scenario."""
+        self.run_yaml_scenario("test_data_attendance_machine_import_cancel.yaml")
+
+    def test_attendance_machine_import_retry_policy(self):
+        """Run the retry policy YAML scenario."""
+        self.run_yaml_scenario("test_data_attendance_machine_import_retry_policy.yaml")
+
+    def _load_rows(self, code, content, mapping_vals):
+        """Load a file through ``action_load_data`` and return its rows.
+
+        :param code: unique suffix for the mapping and machine codes
+        :param content: file content as bytes
+        :param mapping_vals: extra values of the CSV mapping
+        :return: list of the decoded JSON row data, ordered by sequence
+        """
+        vals = {
+            "name": "Column Offset Mapping %s" % code,
+            "code": "BL83M%s" % code,
+            "employee_column": "EmpCode",
+        }
+        vals.update(mapping_vals)
+        mapping = self.env["attendance_machine_csv_mapping"].create(vals)
+        machine = self.env["attendance_machine"].create(
+            {
+                "name": "Column Offset Machine %s" % code,
+                "code": "BL83A%s" % code,
+                "csv_mapping_id": mapping.id,
+            }
+        )
+        machine_import = self.env["attendance_machine_import"].create(
+            {"date": "2026-02-10", "machine_id": machine.id}
+        )
+        machine_import.attendance_file = base64.b64encode(content)
+        machine_import.action_load_data()
+        return [
+            json.loads(line.data) for line in machine_import.data_ids.sorted("sequence")
+        ]
+
+    def test_column_offset_drops_leftmost_csv_columns(self):
+        """``offset_column`` drops the leftmost columns of a CSV file.
+
+        Pure Python -- triggers P10 (L-09, L-10, L-11: the fixture
+        base64-encodes a multi-line file) and P4 (L-07: the key set
+        and values of each row's JSON are compared as a whole).
+        """
+        content = (
+            b"No,EmpCode,CheckIn,CheckOut\n"
+            b"1,EMP001,08:00,17:00\n"
+            b"2,EMP002,08:05,17:05\n"
+        )
+
+        rows = self._load_rows("C1", content, {"offset_column": 1})
+
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(sorted(rows[0]), ["CheckIn", "CheckOut", "EmpCode"])
+        self.assertEqual(rows[0]["EmpCode"], "EMP001")
+        self.assertEqual(rows[1]["CheckOut"], "17:05")
+
+    def test_column_offset_zero_keeps_every_column(self):
+        """``offset_column`` of zero leaves every column in place.
+
+        Pure Python -- triggers P10 (L-09, L-10, L-11: the fixture
+        base64-encodes a multi-line file) and P4 (L-07: the key set
+        of each row's JSON is compared as a whole).
+        """
+        content = b"No,EmpCode,CheckIn,CheckOut\n1,EMP001,08:00,17:00\n"
+
+        rows = self._load_rows("C2", content, {"offset_column": 0})
+
+        self.assertEqual(sorted(rows[0]), ["CheckIn", "CheckOut", "EmpCode", "No"])
+        self.assertEqual(rows[0]["No"], "1")
+
+    def test_column_offset_without_header_restarts_the_keys(self):
+        """Without a header, key ``"0"`` is the first remaining column.
+
+        Pure Python -- triggers P10 (L-09, L-10, L-11: the fixture
+        base64-encodes a multi-line file) and P4 (L-07: the whole JSON
+        of each row is compared).
+        """
+        content = b"A,1,EMP001,08:00\nB,2,EMP002,08:05\n"
+
+        rows = self._load_rows("C3", content, {"offset_column": 2, "no_header": True})
+
+        self.assertEqual(rows[0], {"0": "EMP001", "1": "08:00"})
+        self.assertEqual(rows[1]["0"], "EMP002")
+
+    def test_column_offset_applies_to_excel_files(self):
+        """``offset_column`` drops columns of an Excel file as for CSV.
+
+        Pure Python -- triggers P10 (L-09, L-10, L-11: the fixture
+        builds a binary ``.xls`` with ``xlwt``) and P4 (L-07: the key
+        set of each row's JSON is compared as a whole).
+        """
+        book = xlwt.Workbook()
+        sheet = book.add_sheet("Sheet1")
+        for row, values in enumerate(
+            [
+                ["No", "EmpCode", "CheckIn"],
+                ["1", "EMP001", "08:00"],
+                ["2", "EMP002", "08:05"],
+            ]
+        ):
+            for col, value in enumerate(values):
+                sheet.write(row, col, value)
+        buffer = io.BytesIO()
+        book.save(buffer)
+
+        rows = self._load_rows(
+            "C4", buffer.getvalue(), {"offset_column": 1, "file_format": "excel"}
+        )
+
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(sorted(rows[0]), ["CheckIn", "EmpCode"])
+        self.assertEqual(rows[1]["EmpCode"], "EMP002")
+
+    def test_display_name_and_search_of_lines(self):
+        """Machine employees and data lines are readable and searchable.
+
+        Pure Python -- trigger P1 (L-01: ``action: call`` discards the
+        return value of ``name_get`` and ``name_search``).
+        """
+        machine = self.env["attendance_machine"].create(
+            {"name": "Display Name Test Machine", "code": "BL83DN01"}
+        )
+        employee = self.env["hr.employee"].create({"name": "Display Name Employee"})
+        machine_employee = self.env["attendance_machine.employee"].create(
+            {
+                "machine_id": machine.id,
+                "employee_id": employee.id,
+                "employee_code": "BL83CODE7",
+            }
+        )
+        machine_import = self.env["attendance_machine_import"].create(
+            {"date": "2026-02-10", "machine_id": machine.id}
+        )
+        machine_import.name = "BL83-DOC-001"
+        data_line = self.env["attendance_machine_import.data"].create(
+            {"import_id": machine_import.id, "sequence": 4}
+        )
+
+        self.assertEqual(
+            machine_employee.name_get(),
+            [(machine_employee.id, "BL83CODE7 - Display Name Employee")],
+        )
+        obj_employee = self.env["attendance_machine.employee"]
+        found = [res[0] for res in obj_employee.name_search("BL83CODE7")]
+        self.assertIn(machine_employee.id, found)
+        self.assertEqual(obj_employee.name_search("zzz-no-such-code-zzz"), [])
+
+        self.assertEqual(data_line.name_get(), [(data_line.id, "BL83-DOC-001 #4")])
+        obj_data = self.env["attendance_machine_import.data"]
+        found = [res[0] for res in obj_data.name_search("BL83-DOC-001")]
+        self.assertIn(data_line.id, found)
+
     def test_failed_pending_job_does_not_block_import_done(self):
         """A stale ``failed`` job does not block ``_try_action_done``, and
         is left ``failed`` instead of being forced ``done``.
@@ -151,6 +306,8 @@ class TestAttendanceMachineImport(YamlTransactionCase):
         )._process_attendance()
         job.db_record().write({"state": "failed"})
         data_line.queue_job_id = job.db_record().id
+        # The policy template only allows a retry while Queue To Done.
+        machine_import.write({"state": "queue_done"})
 
         data_line.action_retry()
 

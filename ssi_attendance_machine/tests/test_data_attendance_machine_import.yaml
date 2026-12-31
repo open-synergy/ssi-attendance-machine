@@ -298,6 +298,12 @@ scenarios:
           state: "error"
           error_message: "Employee code 'EMP003' is not registered"
 
+      - step: "Move the import to Queue To Done so retrying is allowed"
+        action: "write"
+        target: "machine_import"
+        values:
+          state: "queue_done"
+
       - step: "Retry the error line"
         action: "call"
         target: "data_line"
@@ -2049,6 +2055,12 @@ scenarios:
           num_of_done:
             type: "value"
             expected: 0
+
+      - step: "Move the import to Queue To Done so retrying is allowed"
+        action: "write"
+        target: "machine_import"
+        values:
+          state: "queue_done"
 
       - step: "Retry every error line at once"
         action: "call"
